@@ -29,6 +29,9 @@ public class ModNetworking {
 				level.playSound(null, payload.pos(), com.bajolaaguja.registry.ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.6f, pitch);
 				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.cambio",
 					Component.translatable("mode.bajolaaguja." + nuevo.clave())), false);
+				if (nuevo != NucleoAgujaBlockEntity.Modo.APAGADA) {
+					com.bajolaaguja.progress.ModAdvancements.maquinaActivada(player);
+				}
 			});
 		});
 		BajoLaAguja.LOGGER.info("[Bajo la Aguja] Registrando red.");

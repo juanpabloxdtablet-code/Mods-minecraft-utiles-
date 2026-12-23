@@ -86,10 +86,22 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 ## Siguiente paso exacto (para continuar)
 **Fase 2 — cierre / verificación en cliente:**
 1. Probar en cliente real (GUI clic normal, botón, shift-clic, cabeza de perforación debajo / avería, descenso del BER, sonidos). Entorno headless: pendiente de prueba visual/manual.
-2. Añadir avance "despierta la máquina" (cuando pasa a ESCUCHANDO/PERFORANDO) y guía rápida en juego (libro/diálogo de pistas).
+2. Guía rápida en juego (libro/diálogo de pistas) y más avances de pistas.
 3. Mejorar renderer con modelo propio (no bloques vanilla) y preparar GeckoLib/animaciones en Fase 5.
 4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
 5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
+
+## Actualización (Fase 2e — pruebas automáticas en servidor real + avance de activación)
+- Añadido **Fabric GameTest** (`src/main/java/com/bajolaaguja/gametest/ModGameTest.java`) y run config `runGametest` en `build.gradle` (entrypoint `fabric-gametest` en `fabric.mod.json`). No requiere cliente/GUI: arranca un servidor de pruebas real.
+- Pruebas (3, todas pasan):
+  1. `perforacionRequiereCabeza`: sin Cabeza de Perforación debajo, alternar a PERFORANDO devuelve a APAGADA; con cabeza permite PERFORANDO; al retirarla durante la perforación el ticker pasa a AVERIADA en <=3 ticks.
+  2. `guardaYRecuperaEstado`: NBT persiste modo, energía y progreso.
+  3. `avancesPropiosExisten`: los avances `root` y `despierta_la_maquina` se cargan en el servidor.
+- Añadido avance `despierta_la_maquina` (frame goal, trigger `minecraft:impossible`) otorgado desde código (`com.bajolaaguja.progress.ModAdvancements`) al activar el núcleo desde el bloque o desde la GUI.
+- Eliminado método muerto `nombreModo` de `NucleoAgujaBlock`.
+- Verificación build: `./gradlew build --console=plain` => **BUILD SUCCESSFUL**.
+- Verificación gametest: `./gradlew runGametest --console=plain` => `========= 3 GAME TESTS COMPLETE IN 1.292 s ======================` / `All 3 required tests passed :)` / `BUILD SUCCESSFUL` (reporte en `build/junit.xml`).
+- Limitaciones: el código de prueba vive en el source set principal (se empaqueta en el jar); moverlo a un source set `gametest` propio es una mejora pendiente. Sigue sin prueba manual de GUI/cliente.
 
 ## Actualización (Fase 2d — sonidos propios, mensajes translatables, cabeza de perforación)
 - Añadidos 4 sonidos .ogg originales generados con síntesis (ffmpeg/libvorbis): `activar`, `pulso`, `perforar`, `averia` + `sounds.json` (subtítulos es/en) y `ModSounds` registrado.

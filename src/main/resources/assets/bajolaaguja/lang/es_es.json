@@ -24,5 +24,7 @@
   "subtitles.bajolaaguja.nucleo_perforar": "La aguja perfora",
   "subtitles.bajolaaguja.nucleo_averia": "El núcleo falla",
   "block.bajolaaguja.cabeza_perforacion": "Cabeza de Perforación",
-  "item.bajolaaguja.cabeza_perforacion": "Cabeza de Perforación"
+  "item.bajolaaguja.cabeza_perforacion": "Cabeza de Perforación",
+  "advancement.bajolaaguja.despierta.title": "Despierta la Aguja",
+  "advancement.bajolaaguja.despierta.description": "Activa la máquina por primera vez."
 }

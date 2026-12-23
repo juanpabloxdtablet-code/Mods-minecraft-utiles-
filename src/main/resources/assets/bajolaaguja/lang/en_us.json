@@ -24,5 +24,7 @@
   "subtitles.bajolaaguja.nucleo_perforar": "Needle drills",
   "subtitles.bajolaaguja.nucleo_averia": "Core malfunctions",
   "block.bajolaaguja.cabeza_perforacion": "Drill Head",
-  "item.bajolaaguja.cabeza_perforacion": "Drill Head"
+  "item.bajolaaguja.cabeza_perforacion": "Drill Head",
+  "advancement.bajolaaguja.despierta.title": "Wake the Needle",
+  "advancement.bajolaaguja.despierta.description": "Activate the machine for the first time."
 }

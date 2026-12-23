@@ -62,21 +62,15 @@ public class NucleoAgujaBlock extends BaseEntityBlock {
 				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.cambio",
 					Component.translatable("mode.bajolaaguja." + nuevo.clave())), false);
 				player.displayClientMessage(nucleo.resumenEstado(), false);
+				if (nuevo != NucleoAgujaBlockEntity.Modo.APAGADA && player instanceof ServerPlayer sp) {
+					com.bajolaaguja.progress.ModAdvancements.maquinaActivada(sp);
+				}
 				return InteractionResult.CONSUME;
 			}
 			// Clic normal: abrir GUI
 			player.openMenu(nucleo);
 		}
 		return InteractionResult.CONSUME;
-	}
-
-	private static String nombreModo(NucleoAgujaBlockEntity.Modo modo) {
-		return switch (modo) {
-			case APAGADA -> "Apagada";
-			case ESCUCHANDO -> "Escuchando";
-			case PERFORANDO -> "Perforando";
-			case AVERIADA -> "Averiada";
-		};
 	}
 
 	@Override

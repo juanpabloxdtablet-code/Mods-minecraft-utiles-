@@ -1,0 +1,24 @@
+{
+  "parent": "bajolaaguja:root",
+  "display": {
+    "icon": {
+      "id": "bajolaaguja:nucleo_aguja",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.bajolaaguja.despierta.title"
+    },
+    "description": {
+      "translate": "advancement.bajolaaguja.despierta.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "activada": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

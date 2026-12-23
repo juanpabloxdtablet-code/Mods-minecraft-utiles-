@@ -17,6 +17,16 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	runs {
+		gametest {
+			inherit server
+			name "Game Test"
+			vmArg "-Dfabric-api.gametest"
+			vmArg "-Dfabric-api.gametest.report-file=${project.buildDir}/junit.xml"
+			runDir "build/gametest"
+		}
+	}
+
 	mods {
 		"bajolaaguja" {
 			sourceSet sourceSets.main

@@ -1,0 +1,73 @@
+package com.bajolaaguja.gametest;
+
+import com.bajolaaguja.block.entity.NucleoAgujaBlockEntity;
+import com.bajolaaguja.progress.ModAdvancements;
+import com.bajolaaguja.registry.ModBlocks;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+
+/**
+ * Pruebas automáticas dentro de un servidor real (Fabric GameTest).
+ * Se ejecutan con `./gradlew runGametest`.
+ */
+public class ModGameTest implements FabricGameTest {
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void perforacionRequiereCabeza(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		nucleo.getData().set(0, NucleoAgujaBlockEntity.ENERGIA_MAX);
+
+		nucleo.alternarModo(); // APAGADA -> ESCUCHANDO
+		ctx.assertTrue(nucleo.getModo() == NucleoAgujaBlockEntity.Modo.ESCUCHANDO,
+			"El núcleo debe pasar a ESCUCHANDO");
+
+		nucleo.alternarModo(); // ESCUCHANDO -> PERFORANDO sin cabeza: debe volver a APAGADA
+		ctx.assertTrue(nucleo.getModo() == NucleoAgujaBlockEntity.Modo.APAGADA,
+			"Sin Cabeza de Perforación debajo no debe poder perforar");
+
+		ctx.setBlock(pos.below(), ModBlocks.CABEZA_PERFORACION.defaultBlockState());
+		nucleo.alternarModo(); // ESCUCHANDO
+		nucleo.alternarModo(); // PERFORANDO
+		ctx.assertTrue(nucleo.getModo() == NucleoAgujaBlockEntity.Modo.PERFORANDO,
+			"Con Cabeza de Perforación debajo debe perforar");
+
+		ctx.destroyBlock(pos.below());
+		ctx.runAtTickTime(3L, () -> {
+			ctx.assertTrue(nucleo.getModo() == NucleoAgujaBlockEntity.Modo.AVERIADA,
+				"Si se retira la cabeza durante la perforación el núcleo debe averiarse");
+			ctx.succeed();
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void guardaYRecuperaEstado(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(3, 2, 3);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity original = ctx.getBlockEntity(pos);
+		original.getData().set(0, 73);
+		original.getData().set(1, 42);
+		original.getData().set(2, NucleoAgujaBlockEntity.Modo.PERFORANDO.ordinal());
+
+		CompoundTag tag = original.saveWithoutMetadata(ctx.getLevel().registryAccess());
+		NucleoAgujaBlockEntity copia = new NucleoAgujaBlockEntity(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		copia.loadWithComponents(tag, ctx.getLevel().registryAccess());
+
+		ctx.assertTrue(copia.getEnergia() == 73, "La energía debe persistir (era " + copia.getEnergia() + ")");
+		ctx.assertTrue(copia.getProgresoPerforacion() == 42, "El progreso debe persistir (era " + copia.getProgresoPerforacion() + ")");
+		ctx.assertTrue(copia.getModo() == NucleoAgujaBlockEntity.Modo.PERFORANDO, "El modo debe persistir");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void avancesPropiosExisten(GameTestHelper ctx) {
+		ctx.assertTrue(ctx.getLevel().getServer().getAdvancements().get(ModAdvancements.DESPIERTA_LA_MAQUINA) != null,
+			"El avance 'despierta_la_maquina' debe estar cargado");
+		ctx.assertTrue(ctx.getLevel().getServer().getAdvancements().get(com.bajolaaguja.BajoLaAguja.id("root")) != null,
+			"El avance raíz debe estar cargado");
+		ctx.succeed();
+	}
+}
