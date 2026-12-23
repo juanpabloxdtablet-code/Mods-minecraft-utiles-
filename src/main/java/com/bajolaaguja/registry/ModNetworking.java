@@ -2,6 +2,7 @@ package com.bajolaaguja.registry;
 
 import com.bajolaaguja.BajoLaAguja;
 import com.bajolaaguja.block.entity.NucleoAgujaBlockEntity;
+import com.bajolaaguja.network.InvestigarPayload;
 import com.bajolaaguja.network.ToggleNucleoPayload;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -11,6 +12,25 @@ import net.minecraft.sounds.SoundSource;
 public class ModNetworking {
 	public static void register() {
 		PayloadTypeRegistry.playC2S().register(ToggleNucleoPayload.TYPE, ToggleNucleoPayload.CODEC);
+		PayloadTypeRegistry.playC2S().register(InvestigarPayload.TYPE, InvestigarPayload.CODEC);
+
+		ServerPlayNetworking.registerGlobalReceiver(InvestigarPayload.TYPE, (payload, context) -> {
+			context.server().execute(() -> {
+				var player = context.player();
+				var level = player.level();
+				if (!level.isLoaded(payload.pos())) return;
+				if (!(level.getBlockEntity(payload.pos()) instanceof NucleoAgujaBlockEntity nucleo)) return;
+				if (player.distanceToSqr(payload.pos().getX() + 0.5, payload.pos().getY() + 0.5, payload.pos().getZ() + 0.5) > 64.0) return;
+				int hallazgo = nucleo.investigar();
+				if (hallazgo == 0) {
+					player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.sin_investigacion"), true);
+					return;
+				}
+				level.playSound(null, payload.pos(), ModSounds.NUCLEO_PULSO, SoundSource.BLOCKS, 0.7f, 1.6f);
+				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.hallazgo",
+					Component.translatable("hallazgo.bajolaaguja." + hallazgo)), false);
+			});
+		});
 
 		ServerPlayNetworking.registerGlobalReceiver(ToggleNucleoPayload.TYPE, (payload, context) -> {
 			context.server().execute(() -> {

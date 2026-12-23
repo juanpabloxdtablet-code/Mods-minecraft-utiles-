@@ -64,6 +64,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	public static final int ENERGIA_MAX = 100;
 	public static final int COSTE_ESCUCHA = 1;
 	public static final int COSTE_PERFORACION = 2;
+	public static final int COSTE_INVESTIGAR = 20;
 
 	private final ContainerData data = new ContainerData() {
 		@Override
@@ -280,6 +281,16 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	}
 	public int getUltimoHallazgo() { return ultimoHallazgo; }
 	public ContainerData getData() { return data; }
+
+	/** Gasta energía para descubrir la siguiente muestra. Devuelve la muestra 1..N, o 0 si no puede. */
+	public int investigar() {
+		if (this.energia < COSTE_INVESTIGAR) return 0;
+		int hallazgo = anotarHallazgo();
+		if (hallazgo == 0) return 0;
+		this.energia -= COSTE_INVESTIGAR;
+		setChanged();
+		return hallazgo;
+	}
 
 	@Override
 	public Component getDisplayName() {

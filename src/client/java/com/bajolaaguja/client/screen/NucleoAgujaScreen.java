@@ -1,6 +1,7 @@
 package com.bajolaaguja.client.screen;
 
 import com.bajolaaguja.menu.NucleoAgujaMenu;
+import com.bajolaaguja.network.InvestigarPayload;
 import com.bajolaaguja.network.ToggleNucleoPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
@@ -27,8 +28,13 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 			if (!this.menu.getPos().equals(net.minecraft.core.BlockPos.ZERO)) {
 				ClientPlayNetworking.send(new ToggleNucleoPayload(this.menu.getPos()));
 			}
-		}).bounds(x + 20, y + 126, 136, 18).build();
+		}).bounds(x + 20, y + 126, 64, 18).build();
 		this.addRenderableWidget(this.botonAlternar);
+		this.addRenderableWidget(Button.builder(Component.translatable("screen.bajolaaguja.investigar"), btn -> {
+			if (!this.menu.getPos().equals(net.minecraft.core.BlockPos.ZERO)) {
+				ClientPlayNetworking.send(new InvestigarPayload(this.menu.getPos()));
+			}
+		}).bounds(x + 92, y + 126, 64, 18).build());
 	}
 
 	@Override

@@ -234,6 +234,15 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 8 required tests passed :)`.
 - **Nota de entorno**: tras el reinicio de la máquina por el resize, la caché de configuración de Gradle quedó inválida (`release version 21 not supported`). Solución: usar `--no-configuration-cache` (o borrar `.gradle/configuration-cache`).
 
+## Actualización (Fase 3c — botón Investigar)
+- `NucleoAgujaBlockEntity.investigar()`: gasta `COSTE_INVESTIGAR = 20` de energía y anota la siguiente muestra; devuelve 1..3 o 0 si no hay muestras nuevas o falta energía.
+- Nuevo payload C2S `InvestigarPayload` registrado en `ModNetworking` con las mismas validaciones (chunk cargado, block entity, distancia <= 8).
+- La GUI tiene dos botones: "Alternar modo" e "Investigar" (64 px cada uno).
+- Mensajes `message.bajolaaguja.nucleo.hallazgo` y `.sin_investigacion` (es/en); suena el pulso propio al descubrir.
+- GameTest `investigaGastaEnergia`: descubre 1,2,3 sin repetir, la cuarta no existe y gasta 60 de energía.
+- Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 9 required tests passed :)`.
+- Limitación: los botones nuevos no se han visto aún en cliente (el primer botón sí se verificó visualmente antes).
+
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
 Estado real: la máquina básica funciona y está probada en servidor (`./gradlew runGametest`, 8 pruebas). El mod NO está terminado: faltan las fases 3 (completa), 4, 5 y 6.

@@ -103,6 +103,24 @@ public class ModGameTest implements FabricGameTest {
 	}
 
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void investigaGastaEnergia(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(6, 2, 2);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		nucleo.getData().set(0, 60);
+		int h1 = nucleo.investigar();
+		int h2 = nucleo.investigar();
+		int h3 = nucleo.investigar();
+		int h4 = nucleo.investigar();
+		ctx.assertTrue(h1 == 1 && h2 == 2 && h3 == 3,
+			"Debe descubrir las muestras 1,2,3 sin repetir (" + h1 + "," + h2 + "," + h3 + ")");
+		ctx.assertTrue(h4 == 0, "No debe haber una cuarta muestra");
+		ctx.assertTrue(nucleo.getEnergia() == 0, "3 investigaciones deben gastar 60 de energía (era " + nucleo.getEnergia() + ")");
+		ctx.assertTrue(nucleo.getDescubrimientos() == 3, "Deben quedar 3 descubrimientos");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void reparaAveriada(GameTestHelper ctx) {
 		BlockPos pos = new BlockPos(5, 2, 2);
 		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());

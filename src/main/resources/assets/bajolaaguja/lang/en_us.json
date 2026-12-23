@@ -43,5 +43,8 @@
   "guia.bajolaaguja.pagina6": "Every completed drilling leaves a Fragment and records a find in the Core's archive.\n\nThe archive shows you what you keep running into.",
   "message.bajolaaguja.nucleo.reparada": "§6[Needle Core] §7The machine breathes again: §arepaired",
   "block.bajolaaguja.brazo_aguja": "Needle Arm",
-  "item.bajolaaguja.brazo_aguja": "Needle Arm"
+  "item.bajolaaguja.brazo_aguja": "Needle Arm",
+  "screen.bajolaaguja.investigar": "Research",
+  "message.bajolaaguja.nucleo.hallazgo": "§6[Needle Core] §7New sample: §b%s",
+  "message.bajolaaguja.nucleo.sin_investigacion": "§6[Needle Core] §7Nothing new to research (or not enough energy)"
 }
