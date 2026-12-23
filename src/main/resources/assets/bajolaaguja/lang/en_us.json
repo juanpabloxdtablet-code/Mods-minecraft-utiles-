@@ -6,5 +6,11 @@
   "item.bajolaaguja.nucleo_aguja": "Needle Core",
   "item.bajolaaguja.bloque_maquina": "Machine Casing",
   "advancement.bajolaaguja.root.title": "Beneath the Needle",
-  "advancement.bajolaaguja.root.description": "Craft a Needle Core and awaken the machine."
+  "advancement.bajolaaguja.root.description": "Craft a Needle Core and awaken the machine.",
+  "message.bajolaaguja.nucleo.estado": "§6[Needle Core] §7Mode: §f%s §7| Energy: §e%s§7/§e%s §7| Progress: §b%s%%",
+  "message.bajolaaguja.nucleo.cambio": "§6[Needle Core] §7Mode changed to: §f%s",
+  "mode.bajolaaguja.apagada": "Off",
+  "mode.bajolaaguja.escuchando": "Listening",
+  "mode.bajolaaguja.perforando": "Drilling",
+  "mode.bajolaaguja.averiada": "Broken"
 }

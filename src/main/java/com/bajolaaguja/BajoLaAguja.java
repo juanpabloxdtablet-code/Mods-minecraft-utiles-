@@ -1,5 +1,6 @@
 package com.bajolaaguja;
 
+import com.bajolaaguja.registry.ModBlockEntities;
 import com.bajolaaguja.registry.ModBlocks;
 import com.bajolaaguja.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -14,6 +15,7 @@ public class BajoLaAguja implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.register();
+		ModBlockEntities.register();
 		ModItems.register();
 		LOGGER.info("[Bajo la Aguja] Máquina despierta. La aguja espera.");
 	}

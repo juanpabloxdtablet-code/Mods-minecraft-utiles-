@@ -1,6 +1,7 @@
 package com.bajolaaguja.registry;
 
 import com.bajolaaguja.BajoLaAguja;
+import com.bajolaaguja.block.NucleoAgujaBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
@@ -10,7 +11,7 @@ import net.minecraft.world.level.material.MapColor;
 
 public class ModBlocks {
 	public static final Block NUCLEO_AGUJA = register("nucleo_aguja",
-		new Block(BlockBehaviour.Properties.of()
+		new NucleoAgujaBlock(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.METAL)
 			.strength(4.0f, 12.0f)
 			.sound(SoundType.COPPER)

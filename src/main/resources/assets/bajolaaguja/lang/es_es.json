@@ -6,5 +6,11 @@
   "item.bajolaaguja.nucleo_aguja": "Núcleo de la Aguja",
   "item.bajolaaguja.bloque_maquina": "Bloque de Máquina",
   "advancement.bajolaaguja.root.title": "Bajo la Aguja",
-  "advancement.bajolaaguja.root.description": "Fabrica un Núcleo de la Aguja y despierta la máquina."
+  "advancement.bajolaaguja.root.description": "Fabrica un Núcleo de la Aguja y despierta la máquina.",
+  "message.bajolaaguja.nucleo.estado": "§6[Núcleo de la Aguja] §7Modo: §f%s §7| Energía: §e%s§7/§e%s §7| Progreso: §b%s%%",
+  "message.bajolaaguja.nucleo.cambio": "§6[Núcleo de la Aguja] §7Modo cambiado a: §f%s",
+  "mode.bajolaaguja.apagada": "Apagada",
+  "mode.bajolaaguja.escuchando": "Escuchando",
+  "mode.bajolaaguja.perforando": "Perforando",
+  "mode.bajolaaguja.averiada": "Averiada"
 }

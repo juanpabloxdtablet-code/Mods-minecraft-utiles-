@@ -84,18 +84,33 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 6. **Fase 6 — Pruebas**: servidor dedicado, rendimiento, balanceo.
 
 ## Siguiente paso exacto (para continuar)
-**Fase 2 — Máquina básica (empezar aquí):**
-1. Crear `BloqueNucleoAguja` (extends Block, implements EntityBlock) y su `NucleoAgujaBlockEntity` (estado: apagada/escaneando/perforando/averiada; energía interna simple; tick server-side).
-2. Registrar el BlockEntityType en un `ModBlockEntities`.
-3. Hacer que `ModBlocks.NUCLEO_AGUJA` use la nueva clase de bloque (mantener id `nucleo_aguja`).
-4. Añadir interacción de clic derecho: por ahora mensaje de estado (chat) como placeholder de GUI.
-5. Añadir partículas/sonido básico al activar (server-side trigger).
-6. `./gradlew build` y confirmar BUILD SUCCESSFUL.
-7. Luego: GUI real (MenuType + Screen), render de bloque (BER) para la aguja, y sistema de energía visible.
+**Fase 2 — completar máquina básica jugable:**
+1. Añadir GUI real del Núcleo (MenuType + ScreenHandler + HandledScreen) mostrando energía/progreso/modo y botón iniciar-detener.
+2. Añadir bloque/entidad "Cabeza de Perforación" y estructura multibloque mínima (núcleo + columna) para que la aguja "baje" visualmente.
+3. Añadir renderer de bloque (BlockEntityRenderer) para la aguja en movimiento + partículas más ricas.
+4. Persistencia/paquetes cliente-servidor para sincronizar estado al abrir GUI.
+5. Sonidos propios (assets/sounds) y lang de mensajes (reemplazar literales hardcodeados).
+6. Receta/avance para activar la máquina por primera vez.
+7. `./gradlew build` + `runServer` smoke test y prueba manual en cliente.
 
 ## Actualización (cierre Fase 1)
 - Añadido: loot tables `nucleo_aguja` y `bloque_maquina` (drop self + survives_explosion).
 - Añadido: recetas `nucleo_aguja` (hierro+redstone+bloque de cobre, shaped) y `bloque_maquina` (4 lingotes => 4 bloques).
 - Añadido: avance raíz `bajolaaguja:root` (se otorga al obtener un Núcleo de la Aguja) + textos es_es/en_us.
-- Verificación: `export JAVA_HOME=/tmp/opencode/jdk-25.0.5.1+2 && ./gradlew build` => **BUILD SUCCESSFUL** (9 tasks: 5 executed, 4 up-to-date). Jar: `build/libs/bajolaaguja-0.1.0.jar`.
-- No probado en juego (entorno headless). Falta prueba manual en MC 1.21.1 + Fabric Loader 0.20.1 + Fabric API.
+- Verificación: `export JAVA_HOME=/tmp/opencode/jdk-25.0.5.1+2 && ./gradlew build` => **BUILD SUCCESSFUL**. Jar: `build/libs/bajolaaguja-0.1.0.jar`.
+
+## Actualización (Fase 2 — núcleo funcional mínimo, verificado en servidor)
+- Añadido `NucleoAgujaBlockEntity` (server-side): modos `APAGADA/ESCUCHANDO/PERFORANDO/AVERIADA`, energía interna (0-100, recarga pasiva lenta), progreso de perforación, consumo por tick, transición a averiada sin energía, guardado NBT.
+- Añadido `NucleoAgujaBlock` (EntityBlock): clic derecho alterna modo (shift = solo consulta), muestra estado en chat; ticker server-side; sonido de palanca.
+- Efectos server-side: partículas (sonic_boom/electric_spark en escucha, smoke/crit en perforación) y sonidos vanilla (beacon ambient, grindstone, item break).
+- Añadido `ModBlockEntities` y registro en `BajoLaAguja`; `ModBlocks` ahora usa `NucleoAgujaBlock` para `nucleo_aguja` (id mantenido).
+- Idiomas actualizados (claves de mensajes/modos en es_es/en_us).
+- Verificación build: `./gradlew build --console=plain` con JDK 25 (`/tmp/opencode/jdk-25.0.5.1+2`) => **BUILD SUCCESSFUL**.
+- Verificación servidor (smoke test real): `./gradlew runServer` cargó el mod y llegó a `Done`.
+  Evidencia de log:
+  - `[Bajo la Aguja] Registrando bloques.`
+  - `[Bajo la Aguja] Registrando block entities.`
+  - `[Bajo la Aguja] Registrando items y pestaña creativa.`
+  - `[Bajo la Aguja] Máquina despierta. La aguja espera.`
+  - `Done (3.782s)! For help, type "help"`
+- Limitaciones honestas: NO probado en cliente GUI (entorno headless). No hay GUI real, no hay multibloque/aguja visible animada, no hay paquetes de sync, no hay sonidos propios. La interacción de clic derecho/partículas requiere prueba manual en juego.
