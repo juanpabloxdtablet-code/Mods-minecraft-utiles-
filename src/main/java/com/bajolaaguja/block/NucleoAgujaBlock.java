@@ -5,9 +5,11 @@ import com.bajolaaguja.registry.ModBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -49,20 +51,21 @@ public class NucleoAgujaBlock extends BaseEntityBlock {
 		BlockEntity be = level.getBlockEntity(pos);
 		if (be instanceof NucleoAgujaBlockEntity nucleo) {
 			if (player.isShiftKeyDown()) {
-				// Solo mostrar estado sin cambiar modo
+				// Shift: alternar modo (control rápido sin GUI)
+				NucleoAgujaBlockEntity.Modo nuevo = nucleo.alternarModo();
+				float pitch = switch (nuevo) {
+					case APAGADA -> 0.7f;
+					case ESCUCHANDO -> 1.2f;
+					case PERFORANDO -> 0.9f;
+					case AVERIADA -> 0.5f;
+				};
+				level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.7f, pitch);
+				player.displayClientMessage(Component.literal("§6[Núcleo de la Aguja] §7Modo cambiado a: §f" + nombreModo(nuevo)), false);
 				player.displayClientMessage(nucleo.resumenEstado(), false);
 				return InteractionResult.CONSUME;
 			}
-			NucleoAgujaBlockEntity.Modo nuevo = nucleo.alternarModo();
-			float pitch = switch (nuevo) {
-				case APAGADA -> 0.7f;
-				case ESCUCHANDO -> 1.2f;
-				case PERFORANDO -> 0.9f;
-				case AVERIADA -> 0.5f;
-			};
-			level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.7f, pitch);
-			player.displayClientMessage(Component.literal("§6[Núcleo de la Aguja] §7Modo cambiado a: §f" + nombreModo(nuevo)), false);
-			player.displayClientMessage(nucleo.resumenEstado(), false);
+			// Clic normal: abrir GUI
+			player.openMenu(nucleo);
 		}
 		return InteractionResult.CONSUME;
 	}

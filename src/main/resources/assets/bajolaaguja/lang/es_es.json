@@ -12,5 +12,10 @@
   "mode.bajolaaguja.apagada": "Apagada",
   "mode.bajolaaguja.escuchando": "Escuchando",
   "mode.bajolaaguja.perforando": "Perforando",
-  "mode.bajolaaguja.averiada": "Averiada"
+  "mode.bajolaaguja.averiada": "Averiada",
+  "screen.bajolaaguja.nucleo": "Núcleo de la Aguja",
+  "screen.bajolaaguja.modo": "Modo",
+  "screen.bajolaaguja.energia": "Energía",
+  "screen.bajolaaguja.progreso": "Progreso de perforación",
+  "screen.bajolaaguja.ayuda": "Shift+clic en el bloque: cambiar modo"
 }

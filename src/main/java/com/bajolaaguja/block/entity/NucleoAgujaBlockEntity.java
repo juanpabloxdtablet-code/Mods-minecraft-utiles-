@@ -1,20 +1,30 @@
 package com.bajolaaguja.block.entity;
 
+import com.bajolaaguja.menu.NucleoAgujaMenu;
 import com.bajolaaguja.registry.ModBlockEntities;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.particles.ParticleTypes;
+import org.jetbrains.annotations.Nullable;
 
-public class NucleoAgujaBlockEntity extends BlockEntity {
+public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider {
 	public enum Modo {
 		APAGADA,
 		ESCUCHANDO,
@@ -41,6 +51,33 @@ public class NucleoAgujaBlockEntity extends BlockEntity {
 	public static final int ENERGIA_MAX = 100;
 	public static final int COSTE_ESCUCHA = 1;
 	public static final int COSTE_PERFORACION = 2;
+
+	private final ContainerData data = new ContainerData() {
+		@Override
+		public int get(int index) {
+			return switch (index) {
+				case 0 -> energia;
+				case 1 -> progresoPerforacion;
+				case 2 -> modo.ordinal();
+				default -> 0;
+			};
+		}
+
+		@Override
+		public void set(int index, int value) {
+			switch (index) {
+				case 0 -> energia = value;
+				case 1 -> progresoPerforacion = value;
+				case 2 -> modo = Modo.values()[Math.max(0, Math.min(Modo.values().length - 1, value))];
+				default -> { }
+			}
+		}
+
+		@Override
+		public int getCount() {
+			return 3;
+		}
+	};
 
 	public NucleoAgujaBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntities.NUCLEO_AGUJA, pos, state);
@@ -141,6 +178,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity {
 	public Modo getModo() { return modo; }
 	public int getEnergia() { return energia; }
 	public int getProgresoPerforacion() { return progresoPerforacion; }
+	public ContainerData getData() { return data; }
 
 	@Override
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
@@ -160,5 +198,15 @@ public class NucleoAgujaBlockEntity extends BlockEntity {
 		}
 		this.energia = Math.max(0, Math.min(ENERGIA_MAX, tag.getInt("Energia")));
 		this.progresoPerforacion = Math.max(0, tag.getInt("Progreso"));
+	}
+
+	@Override
+	public Component getDisplayName() {
+		return Component.translatable("block.bajolaaguja.nucleo_aguja");
+	}
+
+	@Override
+	public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+		return new NucleoAgujaMenu(containerId, inventory, this.data, ContainerLevelAccess.create(level, worldPosition));
 	}
 }

@@ -84,14 +84,29 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 6. **Fase 6 — Pruebas**: servidor dedicado, rendimiento, balanceo.
 
 ## Siguiente paso exacto (para continuar)
-**Fase 2 — completar máquina básica jugable:**
-1. Añadir GUI real del Núcleo (MenuType + ScreenHandler + HandledScreen) mostrando energía/progreso/modo y botón iniciar-detener.
+**Fase 2 — completar máquina básica jugable (continuación):**
+1. Añadir botón real en GUI (toggle modo) mediante paquete cliente->servidor (payload Fabric) en vez de depender solo de shift-clic.
 2. Añadir bloque/entidad "Cabeza de Perforación" y estructura multibloque mínima (núcleo + columna) para que la aguja "baje" visualmente.
 3. Añadir renderer de bloque (BlockEntityRenderer) para la aguja en movimiento + partículas más ricas.
-4. Persistencia/paquetes cliente-servidor para sincronizar estado al abrir GUI.
-5. Sonidos propios (assets/sounds) y lang de mensajes (reemplazar literales hardcodeados).
-6. Receta/avance para activar la máquina por primera vez.
-7. `./gradlew build` + `runServer` smoke test y prueba manual en cliente.
+4. Sonidos propios (assets/sounds) y lang de mensajes (reemplazar literales hardcodeados por translatables).
+5. Receta/avance para activar la máquina por primera vez.
+6. Prueba manual en cliente (GUI + interacción) y smoke test servidor.
+
+## Actualización (Fase 2b — GUI real básica + sync por ContainerData)
+- Añadido `NucleoAgujaMenu` (MenuType + ContainerData 3 campos: energía, progreso, modo) y `ModMenuTypes`.
+- `NucleoAgujaBlockEntity` implementa `MenuProvider`; expone datos sincronizados al cliente.
+- `NucleoAgujaBlock`: clic normal abre GUI; shift+clic alterna modo (control rápido).
+- Cliente: `NucleoAgujaScreen` (pantalla propia dibujada, muestra modo/energía/progreso) registrada en `BajoLaAgujaClient`.
+- Lang actualizado con claves de pantalla (es_es/en_us).
+- Verificación: `./gradlew build --console=plain` (JDK 25) => **BUILD SUCCESSFUL**.
+- Verificación servidor: `./gradlew runServer` => mod cargó y llegó a `Done` con líneas:
+  - `[Bajo la Aguja] Registrando bloques.`
+  - `[Bajo la Aguja] Registrando block entities.`
+  - `[Bajo la Aguja] Registrando menús.`
+  - `[Bajo la Aguja] Registrando items y pestaña creativa.`
+  - `[Bajo la Aguja] Máquina despierta. La aguja espera.`
+  - `Done (3.297s)! For help, type "help"`
+- Limitaciones: GUI no probada visualmente en cliente (headless). Sin botón de toggle en GUI (aún usa shift-clic). Sin multibloque/aguja animada visible. Mensajes de chat aún literales.
 
 ## Actualización (cierre Fase 1)
 - Añadido: loot tables `nucleo_aguja` y `bloque_maquina` (drop self + survives_explosion).
