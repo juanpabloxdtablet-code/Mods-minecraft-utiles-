@@ -99,7 +99,12 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - Error encontrado y corregido: al reescribir `NucleoAgujaBlockEntity.java` se dejó el archivo vacío / con duplicados; se restauró desde `git show HEAD:...` y se reaplicaron cambios de forma incremental, verificando con `compileJava`.
 - Verificación build: `./gradlew build --console=plain` (JDK 25) => **BUILD SUCCESSFUL**.
 - Verificación servidor: `runServer` cargó mod, registró `sonidos` y llegó a `Done (3.041s)! For help, type "help"` (ver logs de esta iteración).
-- Limitaciones: no probado en cliente real (GUI/sonido/BER). Renderer sigue usando bloques vanilla como placeholder. No hay avance de activación ni red de energía real ni brazos/engranajes todavía.
+- Verificación **cliente real (headless Xvfb, sin interacción manual)**: `DISPLAY=:99 ./gradlew runClient` cargó el mod completamente y abrió recursos/atlases:
+  - `[Render thread/INFO] (bajolaaguja) ... Registrando bloques/block entities/menús/red/sonidos/items` y `Máquina despierta. La aguja espera.`
+  - `[Render thread/INFO] (bajolaaguja-client) [Bajo la Aguja] Cliente listo. La aguja escucha.`
+  - `Created: ... textures/atlas/...` (atlas de bloques/GUI cargados), `LWJGL version 3.3.3-snapshot`.
+  - Único error del entorno: `Failed to open OpenAL device` (sin dispositivo de audio en la máquina); no hay `Missing sound for event: bajolaaguja:*` (solo faltan 2 sonidos vanilla de goat horn).
+- Limitaciones: no probada interacción manual (clic derecho/GUI/botón/BER en pantalla) ni audio audible (sin OpenAL). Renderer sigue usando bloques vanilla como placeholder. No hay avance de activación ni red de energía real ni brazos/engranajes todavía.
 
 ## Actualización (Fase 2c — botón GUI + paquete red + renderer aguja)
 - Añadido payload C2S `ToggleNucleoPayload` (Fabric networking) y `ModNetworking` para alternar modo desde GUI con validación de distancia/carga.
