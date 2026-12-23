@@ -13,22 +13,34 @@ import net.minecraft.world.item.ItemStack;
 public class NucleoAgujaMenu extends AbstractContainerMenu {
 	private final ContainerData data;
 	private final ContainerLevelAccess access;
+	private final net.minecraft.core.BlockPos pos;
 
 	public NucleoAgujaMenu(int containerId, Inventory playerInventory) {
-		this(containerId, playerInventory, new SimpleContainerData(3), ContainerLevelAccess.NULL);
+		this(containerId, playerInventory, new SimpleContainerData(6), ContainerLevelAccess.NULL, net.minecraft.core.BlockPos.ZERO);
 	}
 
 	public NucleoAgujaMenu(int containerId, Inventory playerInventory, ContainerData data, ContainerLevelAccess access) {
+		this(containerId, playerInventory, data, access, net.minecraft.core.BlockPos.ZERO);
+	}
+
+	public NucleoAgujaMenu(int containerId, Inventory playerInventory, ContainerData data, ContainerLevelAccess access, net.minecraft.core.BlockPos pos) {
 		super(ModMenuTypes.NUCLEO_AGUJA, containerId);
-		checkContainerDataCount(data, 3);
+		checkContainerDataCount(data, 6);
 		this.data = data;
 		this.access = access;
+		this.pos = pos;
 		addDataSlots(data);
 	}
 
 	public int getEnergia() { return data.get(0); }
 	public int getProgreso() { return data.get(1); }
 	public int getModo() { return data.get(2); }
+	public net.minecraft.core.BlockPos getPos() {
+		if (pos.equals(net.minecraft.core.BlockPos.ZERO)) {
+			return new net.minecraft.core.BlockPos(data.get(3), data.get(4), data.get(5));
+		}
+		return pos;
+	}
 
 	@Override
 	public ItemStack quickMoveStack(Player player, int index) {

@@ -1,9 +1,12 @@
 package com.bajolaaguja.client;
 
+import com.bajolaaguja.client.render.NucleoAgujaRenderer;
 import com.bajolaaguja.client.screen.NucleoAgujaScreen;
+import com.bajolaaguja.registry.ModBlockEntities;
 import com.bajolaaguja.registry.ModMenuTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,6 +16,7 @@ public class BajoLaAgujaClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		MenuScreens.register(ModMenuTypes.NUCLEO_AGUJA, NucleoAgujaScreen::new);
+		BlockEntityRenderers.register(ModBlockEntities.NUCLEO_AGUJA, NucleoAgujaRenderer::new);
 		LOGGER.info("[Bajo la Aguja] Cliente listo. La aguja escucha.");
 	}
 }

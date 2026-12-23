@@ -17,5 +17,6 @@
   "screen.bajolaaguja.modo": "Mode",
   "screen.bajolaaguja.energia": "Energy",
   "screen.bajolaaguja.progreso": "Drilling progress",
-  "screen.bajolaaguja.ayuda": "Shift+click the block: change mode"
+  "screen.bajolaaguja.ayuda": "Shift+click the block: change mode",
+  "screen.bajolaaguja.alternar": "Toggle mode"
 }

@@ -85,12 +85,22 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 
 ## Siguiente paso exacto (para continuar)
 **Fase 2 — completar máquina básica jugable (continuación):**
-1. Añadir botón real en GUI (toggle modo) mediante paquete cliente->servidor (payload Fabric) en vez de depender solo de shift-clic.
-2. Añadir bloque/entidad "Cabeza de Perforación" y estructura multibloque mínima (núcleo + columna) para que la aguja "baje" visualmente.
-3. Añadir renderer de bloque (BlockEntityRenderer) para la aguja en movimiento + partículas más ricas.
-4. Sonidos propios (assets/sounds) y lang de mensajes (reemplazar literales hardcodeados por translatables).
-5. Receta/avance para activar la máquina por primera vez.
-6. Prueba manual en cliente (GUI + interacción) y smoke test servidor.
+1. Añadir sonidos propios (assets/sounds + sounds.json) y lang de mensajes (reemplazar literales hardcodeados por translatables).
+2. Añadir bloque/entidad "Cabeza de Perforación" real (block entity separado) y estructura multibloque mínima (núcleo + columna) para que la aguja sea una pieza construible.
+3. Mejorar renderer (modelo propio JSON/BER más detallado) y partículas más ricas; preparar integración GeckoLib (cuando haya modelo/animación).
+4. Receta/avance para "activar la máquina por primera vez" (trigger de estado).
+5. Prueba manual en cliente (GUI + botón + movimiento) y smoke test servidor.
+
+## Actualización (Fase 2c — botón GUI + paquete red + renderer aguja)
+- Añadido payload C2S `ToggleNucleoPayload` (Fabric networking) y `ModNetworking` para alternar modo desde GUI con validación de distancia/carga.
+- `NucleoAgujaMenu` ampliado (ContainerData con pos) para que la screen sepa el bloque objetivo; botón "Alternar modo" en `NucleoAgujaScreen` envía el paquete.
+- Añadido `NucleoAgujaRenderer` (BER): dibuja una aguja/indicador que desciende según progreso (placeholder visual con bloques vanilla; reemplazo por modelo propio/GeckoLib en Fase 5).
+- Registrado renderer en cliente y networking en common init.
+- Verificación build: `./gradlew build --console=plain` (JDK 25) => **BUILD SUCCESSFUL**.
+- Verificación servidor: `runServer` llegó a `Done` con:
+  - `[Bajo la Aguja] Registrando bloques/block entities/menús/red/items` y `Máquina despierta. La aguja espera.`
+  - `Done (5.261s)! For help, type "help"`
+- Limitaciones: no probado en cliente real (GUI visual, botón y BER). Renderer usa bloques vanilla como placeholder (no asset original final). Mensajes siguen parcialmente literales.
 
 ## Actualización (Fase 2b — GUI real básica + sync por ContainerData)
 - Añadido `NucleoAgujaMenu` (MenuType + ContainerData 3 campos: energía, progreso, modo) y `ModMenuTypes`.

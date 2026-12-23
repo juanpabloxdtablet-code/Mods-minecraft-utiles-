@@ -59,6 +59,9 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				case 0 -> energia;
 				case 1 -> progresoPerforacion;
 				case 2 -> modo.ordinal();
+				case 3 -> worldPosition.getX();
+				case 4 -> worldPosition.getY();
+				case 5 -> worldPosition.getZ();
 				default -> 0;
 			};
 		}
@@ -75,7 +78,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 
 		@Override
 		public int getCount() {
-			return 3;
+			return 6;
 		}
 	};
 
@@ -207,6 +210,6 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 
 	@Override
 	public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-		return new NucleoAgujaMenu(containerId, inventory, this.data, ContainerLevelAccess.create(level, worldPosition));
+		return new NucleoAgujaMenu(containerId, inventory, this.data, ContainerLevelAccess.create(level, worldPosition), this.worldPosition);
 	}
 }

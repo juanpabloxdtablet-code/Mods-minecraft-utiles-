@@ -1,16 +1,34 @@
 package com.bajolaaguja.client.screen;
 
 import com.bajolaaguja.menu.NucleoAgujaMenu;
+import com.bajolaaguja.network.ToggleNucleoPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> {
+	private Button botonAlternar;
+
 	public NucleoAgujaScreen(NucleoAgujaMenu menu, Inventory playerInventory, Component title) {
 		super(menu, playerInventory, title);
 		this.imageWidth = 176;
-		this.imageHeight = 120;
+		this.imageHeight = 140;
+	}
+
+	@Override
+	protected void init() {
+		super.init();
+		int x = (this.width - this.imageWidth) / 2;
+		int y = (this.height - this.imageHeight) / 2;
+		this.botonAlternar = Button.builder(Component.translatable("screen.bajolaaguja.alternar"), btn -> {
+			if (!this.menu.getPos().equals(net.minecraft.core.BlockPos.ZERO)) {
+				ClientPlayNetworking.send(new ToggleNucleoPayload(this.menu.getPos()));
+			}
+		}).bounds(x + 20, y + 104, 136, 20).build();
+		this.addRenderableWidget(this.botonAlternar);
 	}
 
 	@Override
@@ -28,7 +46,7 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 
 		// Barra energía
 		int barX = x + 20;
-		int barY = y + 45;
+		int barY = y + 48;
 		int barW = 136;
 		int barH = 12;
 		g.fill(barX - 1, barY - 1, barX + barW + 1, barY + barH + 1, 0xFF5A3A1E);
@@ -38,7 +56,7 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 		g.fill(barX, barY, barX + fill, barY + barH, 0xFF7FD7FF);
 
 		// Barra progreso
-		int pY = y + 78;
+		int pY = y + 80;
 		g.fill(barX - 1, pY - 1, barX + barW + 1, pY + barH + 1, 0xFF5A3A1E);
 		g.fill(barX, pY, barX + barW, pY + barH, 0xFF3A2A1E);
 		int prog = menu.getProgreso();
@@ -69,9 +87,9 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 
 		g.drawString(this.font, this.title, x + 12, y + 10, 0xFFE6C88A, false);
 		g.drawString(this.font, "Modo: " + modo, x + 12, y + 28, colorModo, false);
-		g.drawString(this.font, "Energía: " + menu.getEnergia() + "/100", x + 12, y + 48 - 12, 0xFFDDD2C0, false);
-		g.drawString(this.font, "Progreso de perforación: " + menu.getProgreso() + "%", x + 12, y + 66, 0xFFDDD2C0, false);
-		g.drawString(this.font, "Shift+clic en el bloque: cambiar modo", x + 12, y + 100, 0xFF9A8A78, false);
+		g.drawString(this.font, "Energía: " + menu.getEnergia() + "/100", x + 12, y + 38, 0xFFDDD2C0, false);
+		g.drawString(this.font, "Progreso de perforación: " + menu.getProgreso() + "%", x + 12, y + 68, 0xFFDDD2C0, false);
+		g.drawString(this.font, "Shift+clic: cambio rápido", x + 12, y + 128, 0xFF9A8A78, false);
 	}
 
 	@Override

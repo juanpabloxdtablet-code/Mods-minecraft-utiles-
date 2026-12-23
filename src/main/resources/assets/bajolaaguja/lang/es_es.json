@@ -17,5 +17,6 @@
   "screen.bajolaaguja.modo": "Modo",
   "screen.bajolaaguja.energia": "Energía",
   "screen.bajolaaguja.progreso": "Progreso de perforación",
-  "screen.bajolaaguja.ayuda": "Shift+clic en el bloque: cambiar modo"
+  "screen.bajolaaguja.ayuda": "Shift+clic en el bloque: cambiar modo",
+  "screen.bajolaaguja.alternar": "Alternar modo"
 }
