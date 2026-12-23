@@ -90,6 +90,7 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 		g.drawString(this.font, Component.translatable("screen.bajolaaguja.modo").getString() + ": " + modo, x + 12, y + 28, colorModo, false);
 		g.drawString(this.font, Component.translatable("screen.bajolaaguja.energia").getString() + ": " + menu.getEnergia() + "/100", x + 12, y + 38, 0xFFDDD2C0, false);
 		g.drawString(this.font, Component.translatable("screen.bajolaaguja.progreso").getString() + ": " + menu.getProgreso() + "%", x + 12, y + 68, 0xFFDDD2C0, false);
+		g.drawString(this.font, Component.translatable("screen.bajolaaguja.etapa").getString() + ": " + menu.getEtapa() + "/2", x + 12, y + 90, 0xFFE6C88A, false);
 		g.drawString(this.font, Component.translatable("screen.bajolaaguja.ayuda").getString(), x + 12, y + 128, 0xFF9A8A78, false);
 	}
 

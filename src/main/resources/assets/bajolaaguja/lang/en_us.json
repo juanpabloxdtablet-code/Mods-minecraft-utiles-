@@ -32,5 +32,6 @@
   "guia.bajolaaguja.pagina2": "Craft a Needle Core and place it. Right-click opens its panel; shift-click changes the mode.",
   "guia.bajolaaguja.pagina3": "To drill, place a Drill Head right below the Core. Without it, the needle refuses.",
   "guia.bajolaaguja.pagina4": "Energy recharges on its own, slowly. If it runs out while working, the core breaks down.\n\nTake care of it.",
-  "guia.bajolaaguja.pagina5": "Hint: the needle does not drill for ores.\n\nIt drills to listen."
+  "guia.bajolaaguja.pagina5": "Hint: the needle does not drill for ores.\n\nIt drills to listen.",
+  "screen.bajolaaguja.etapa": "Machine stage"
 }

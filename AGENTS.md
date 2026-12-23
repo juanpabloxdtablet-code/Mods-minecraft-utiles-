@@ -91,6 +91,13 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
 5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
 
+## Actualización (Fase 2g — evolución del multibloque por etapas)
+- `NucleoAgujaBlockEntity.etapa()`: 0 = sin Cabeza de Perforación; 1 = cabeza colocada; 2 = cabeza + al menos 2 Bloque de Máquina alrededor. Se sincroniza por `ContainerData` (índice 6) y se muestra en la GUI (`screen.bajolaaguja.etapa`, es/en).
+- La etapa 2 mejora la máquina: +2 de recarga pasiva (en vez de +1) y +2 de progreso de perforación por tick de trabajo (en vez de +1).
+- Nueva prueba GameTest `etapaDelMultibloque` (0 → 1 → 2 al añadir cabeza y 2 revestimientos).
+- Verificación: `./gradlew build` => **BUILD SUCCESSFUL**; `./gradlew runGametest` => `All 5 required tests passed :)` (`build/junit.xml`, 5 testcases).
+- Limitación: la GUI no se ha visto en cliente real; el valor de etapa se verifica en servidor por la prueba.
+
 ## Actualización (Fase 2f — guía en juego: Diario de la Aguja)
 - Añadido item `guia_aguja` ("Diario de la Aguja") en la pestaña creativa, con `WrittenBookContent` de 5 páginas (Componentes traducibles `guia.bajolaaguja.pagina1..5`, es/en) que explican activación, multibloque, energía y una pista de lore.
 - Textura 16x16 propia (`textures/item/guia_aguja.png`) y modelo `item/guia_aguja`.

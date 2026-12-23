@@ -71,6 +71,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				case 3 -> worldPosition.getX();
 				case 4 -> worldPosition.getY();
 				case 5 -> worldPosition.getZ();
+				case 6 -> etapa();
 				default -> 0;
 			};
 		}
@@ -87,7 +88,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 
 		@Override
 		public int getCount() {
-			return 6;
+			return 7;
 		}
 	};
 
@@ -102,7 +103,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 
 		// Recarga pasiva lenta (simula "energía ambiental" por ahora; Fase 2+ tendrá generación real)
 		if (be.energia < ENERGIA_MAX && level.getGameTime() % 20 == 0) {
-			be.energia = Math.min(ENERGIA_MAX, be.energia + 1);
+			be.energia = Math.min(ENERGIA_MAX, be.energia + (be.etapa() >= 2 ? 2 : 1));
 			dirty = true;
 		}
 
@@ -131,7 +132,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				if (level.getGameTime() % 20 == 0) {
 					if (be.energia >= COSTE_PERFORACION) {
 						be.energia -= COSTE_PERFORACION;
-						be.progresoPerforacion++;
+						be.progresoPerforacion += be.etapa() >= 2 ? 2 : 1;
 						emitirPerforacion((ServerLevel) level, pos, level.random);
 						if (be.progresoPerforacion >= 100) {
 							be.progresoPerforacion = 0;
@@ -194,6 +195,23 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	private boolean tieneCabezaDebajo() {
 		if (this.level == null) return false;
 		return this.level.getBlockState(this.worldPosition.below()).is(com.bajolaaguja.registry.ModBlocks.CABEZA_PERFORACION);
+	}
+
+	/**
+	 * Etapa de construcción del multibloque:
+	 * 0 = sin Cabeza de Perforación, 1 = cabeza colocada, 2 = cabeza + al menos 2 Bloque de Máquina alrededor.
+	 */
+	public int etapa() {
+		if (this.level == null) return 0;
+		BlockPos abajo = this.worldPosition.below();
+		if (!this.level.getBlockState(abajo).is(com.bajolaaguja.registry.ModBlocks.CABEZA_PERFORACION)) return 0;
+		int revestimientos = 0;
+		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+			if (this.level.getBlockState(abajo.relative(d)).is(com.bajolaaguja.registry.ModBlocks.BLOQUE_MAQUINA)) {
+				revestimientos++;
+			}
+		}
+		return revestimientos >= 2 ? 2 : 1;
 	}
 
 	public Component resumenEstado() {

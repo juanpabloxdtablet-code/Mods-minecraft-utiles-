@@ -72,6 +72,20 @@ public class ModGameTest implements FabricGameTest {
 	}
 
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void etapaDelMultibloque(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(4, 2, 4);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		ctx.assertTrue(nucleo.etapa() == 0, "Sin Cabeza de Perforación la etapa debe ser 0");
+		ctx.setBlock(pos.below(), ModBlocks.CABEZA_PERFORACION.defaultBlockState());
+		ctx.assertTrue(nucleo.etapa() == 1, "Con la cabeza colocada la etapa debe ser 1");
+		ctx.setBlock(pos.below().north(), ModBlocks.BLOQUE_MAQUINA.defaultBlockState());
+		ctx.setBlock(pos.below().south(), ModBlocks.BLOQUE_MAQUINA.defaultBlockState());
+		ctx.assertTrue(nucleo.etapa() == 2, "Con 2 Bloques de Máquina junto a la cabeza la etapa debe ser 2");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void guiaTienePaginas(GameTestHelper ctx) {
 		net.minecraft.world.item.ItemStack guia = new net.minecraft.world.item.ItemStack(com.bajolaaguja.registry.ModItems.GUIA_AGUJA);
 		net.minecraft.world.item.component.WrittenBookContent contenido =
