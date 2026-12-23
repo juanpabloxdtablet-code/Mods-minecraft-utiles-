@@ -49,6 +49,18 @@ public class NucleoAgujaBlock extends BaseEntityBlock {
 		}
 		BlockEntity be = level.getBlockEntity(pos);
 		if (be instanceof NucleoAgujaBlockEntity nucleo) {
+			// Insertar un Fragmento Desconocido para recargar la máquina
+			net.minecraft.world.item.ItemStack enMano = player.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND);
+			if (enMano.is(com.bajolaaguja.registry.ModItems.FRAGMENTO_DESCONOCIDO)) {
+				int ganada = nucleo.recargar(30);
+				if (!player.getAbilities().instabuild) {
+					enMano.shrink(1);
+				}
+				level.playSound(null, pos, com.bajolaaguja.registry.ModSounds.NUCLEO_PULSO, SoundSource.BLOCKS, 0.6f, 1.4f);
+				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.recarga", ganada), false);
+				player.displayClientMessage(nucleo.resumenEstado(), false);
+				return InteractionResult.CONSUME;
+			}
 			if (player.isShiftKeyDown()) {
 				// Shift: alternar modo (control rápido sin GUI)
 				NucleoAgujaBlockEntity.Modo nuevo = nucleo.alternarModo();

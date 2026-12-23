@@ -71,6 +71,53 @@ public class ModGameTest implements FabricGameTest {
 		ctx.succeed();
 	}
 
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 200)
+	public void perforarProduceFragmento(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(2, 2, 6);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		ctx.setBlock(pos.below(), ModBlocks.CABEZA_PERFORACION.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		nucleo.getData().set(0, NucleoAgujaBlockEntity.ENERGIA_MAX);
+		nucleo.alternarModo(); // ESCUCHANDO
+		nucleo.alternarModo(); // PERFORANDO
+		nucleo.getData().set(1, 99);
+		ctx.runAtTickTime(60L, () -> {
+			net.minecraft.core.BlockPos absoluto = ctx.absolutePos(pos);
+			long fragmentos = ctx.getLevel().getEntitiesOfClass(
+				net.minecraft.world.entity.item.ItemEntity.class,
+				new net.minecraft.world.phys.AABB(absoluto).inflate(16.0))
+				.stream()
+				.filter(e -> e.getItem().is(com.bajolaaguja.registry.ModItems.FRAGMENTO_DESCONOCIDO))
+				.count();
+			String diag = "modo=" + nucleo.getModo() + " prog=" + nucleo.getProgresoPerforacion() + " energia=" + nucleo.getEnergia();
+			ctx.assertTrue(fragmentos > 0, "Completar la perforación debe soltar un Fragmento Desconocido (" + diag + ")");
+			ctx.succeed();
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void recargaConFragmento(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(2, 2, 5);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		nucleo.getData().set(0, 50);
+
+		net.minecraft.world.entity.player.Player jugador = ctx.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+		jugador.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+			new net.minecraft.world.item.ItemStack(com.bajolaaguja.registry.ModItems.FRAGMENTO_DESCONOCIDO, 2));
+		ctx.useBlock(pos, jugador);
+
+		ctx.assertTrue(nucleo.getEnergia() == 80, "Usar un fragmento debe dar +30 de energía (era " + nucleo.getEnergia() + ")");
+		ctx.assertTrue(jugador.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND).getCount() == 1,
+			"En supervivencia debe consumirse 1 fragmento");
+
+		nucleo.getData().set(0, 95);
+		ctx.useBlock(pos, jugador);
+		ctx.assertTrue(nucleo.getEnergia() == NucleoAgujaBlockEntity.ENERGIA_MAX,
+			"La energía no debe pasar del máximo (era " + nucleo.getEnergia() + ")");
+		ctx.succeed();
+	}
+
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void etapaDelMultibloque(GameTestHelper ctx) {
 		BlockPos pos = new BlockPos(4, 2, 4);

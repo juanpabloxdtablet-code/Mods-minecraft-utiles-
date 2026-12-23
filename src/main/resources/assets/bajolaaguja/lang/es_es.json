@@ -33,5 +33,6 @@
   "guia.bajolaaguja.pagina3": "Para perforar, coloca una Cabeza de Perforación justo debajo del Núcleo. Sin ella, la aguja se niega.",
   "guia.bajolaaguja.pagina4": "La energía se recarga sola, despacio. Si se agota mientras trabaja, el núcleo se avería.\n\nCuídalo.",
   "guia.bajolaaguja.pagina5": "Pista: la aguja no perfora por minerales.\n\nPerfora para escuchar.",
-  "screen.bajolaaguja.etapa": "Etapa de la máquina"
+  "screen.bajolaaguja.etapa": "Etapa de la máquina",
+  "message.bajolaaguja.nucleo.recarga": "§6[Núcleo de la Aguja] §7El fragmento se disuelve: §e+%s§7 de energía"
 }

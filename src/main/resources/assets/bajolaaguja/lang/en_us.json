@@ -33,5 +33,6 @@
   "guia.bajolaaguja.pagina3": "To drill, place a Drill Head right below the Core. Without it, the needle refuses.",
   "guia.bajolaaguja.pagina4": "Energy recharges on its own, slowly. If it runs out while working, the core breaks down.\n\nTake care of it.",
   "guia.bajolaaguja.pagina5": "Hint: the needle does not drill for ores.\n\nIt drills to listen.",
-  "screen.bajolaaguja.etapa": "Machine stage"
+  "screen.bajolaaguja.etapa": "Machine stage",
+  "message.bajolaaguja.nucleo.recarga": "§6[Needle Core] §7The fragment dissolves: §e+%s§7 energy"
 }

@@ -91,6 +91,16 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
 5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
 
+## Actualización (Fase 2h — bucle de juego: perforar → fragmento → recargar)
+- Al completar 100% de perforación, el núcleo ahora **suelta un Fragmento Desconocido** (`ItemEntity`, con pickup delay) además de volver a ESCUCHANDO.
+- `NucleoAgujaBlockEntity.recargar(int)`: añade energía limitada al máximo y devuelve cuánta se ganó.
+- Clic derecho en el núcleo con un Fragmento Desconocido en la mano: +30 de energía y consume 1 fragmento (en creativo no consume), con sonido y mensaje traducido (`message.bajolaaguja.nucleo.recarga`, es/en).
+- Bucle completo: perforar (necesita Cabeza) → obtienes fragmento → recargas con él.
+- Nuevas pruebas GameTest: `perforarProduceFragmento` (espera 60 ticks y comprueba el ItemEntity) y `recargaConFragmento` (mock player en supervivencia: +30 y consume 1; no pasa de 100).
+- **Error encontrado y corregido en la prueba** (no en el mod): el test comprobaba entidades alrededor de la posición relativa de la estructura; GameTest usa posiciones relativas en `setBlock` pero el mundo es absoluto. Se corrigió con `ctx.absolutePos(pos)`. El diagnóstico (modo/progreso/energía en el mensaje) fue clave.
+- Verificación: `./gradlew build` => **BUILD SUCCESSFUL**; `./gradlew runGametest` => `========= 7 GAME TESTS COMPLETE IN 1.814 s ...` / `All 7 required tests passed :)` / `BUILD SUCCESSFUL`.
+- Limitaciones: el BER de la aguja sigue siendo placeholder con bloques vanilla; no hay prueba manual en cliente (GUI/visual); el fragmento no tiene aún uso de investigación (Fase 3).
+
 ## Actualización (Fase 2g — evolución del multibloque por etapas)
 - `NucleoAgujaBlockEntity.etapa()`: 0 = sin Cabeza de Perforación; 1 = cabeza colocada; 2 = cabeza + al menos 2 Bloque de Máquina alrededor. Se sincroniza por `ContainerData` (índice 6) y se muestra en la GUI (`screen.bajolaaguja.etapa`, es/en).
 - La etapa 2 mejora la máquina: +2 de recarga pasiva (en vez de +1) y +2 de progreso de perforación por tick de trabajo (en vez de +1).

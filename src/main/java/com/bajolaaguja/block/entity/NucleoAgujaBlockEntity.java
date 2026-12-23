@@ -138,6 +138,12 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 							be.progresoPerforacion = 0;
 							be.modo = Modo.ESCUCHANDO;
 							level.playSound(null, pos, ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.8f, 1.2f);
+							// La perforación completa expulsa un Fragmento Desconocido (material para recargar/investigar)
+							net.minecraft.world.entity.item.ItemEntity hallazgo = new net.minecraft.world.entity.item.ItemEntity(
+								level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
+								new net.minecraft.world.item.ItemStack(com.bajolaaguja.registry.ModItems.FRAGMENTO_DESCONOCIDO));
+							hallazgo.setDefaultPickUpDelay();
+							level.addFreshEntity(hallazgo);
 						}
 						dirty = true;
 					} else {
@@ -212,6 +218,14 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 			}
 		}
 		return revestimientos >= 2 ? 2 : 1;
+	}
+
+	/** Añade energía hasta el máximo. Devuelve cuánta se ha ganado realmente. */
+	public int recargar(int cantidad) {
+		int antes = this.energia;
+		this.energia = Math.max(0, Math.min(ENERGIA_MAX, this.energia + cantidad));
+		setChanged();
+		return this.energia - antes;
 	}
 
 	public Component resumenEstado() {
