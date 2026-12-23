@@ -26,6 +26,8 @@ public class ModNetworking {
 					player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.sin_investigacion"), true);
 					return;
 				}
+				com.bajolaaguja.progress.ModAdvancements.muestraDescubierta(player, hallazgo,
+					nucleo.getDescubrimientos() >= NucleoAgujaBlockEntity.TOTAL_HALLAZGOS);
 				level.playSound(null, payload.pos(), ModSounds.NUCLEO_PULSO, SoundSource.BLOCKS, 0.7f, 1.6f);
 				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.hallazgo",
 					Component.translatable("hallazgo.bajolaaguja." + hallazgo)), false);

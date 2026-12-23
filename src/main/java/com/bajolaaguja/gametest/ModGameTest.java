@@ -68,6 +68,10 @@ public class ModGameTest implements FabricGameTest {
 			"El avance 'despierta_la_maquina' debe estar cargado");
 		ctx.assertTrue(ctx.getLevel().getServer().getAdvancements().get(com.bajolaaguja.BajoLaAguja.id("root")) != null,
 			"El avance raíz debe estar cargado");
+		for (String id : new String[] { "muestra_1", "muestra_2", "muestra_3", "archivo_completo" }) {
+			ctx.assertTrue(ctx.getLevel().getServer().getAdvancements().get(com.bajolaaguja.BajoLaAguja.id(id)) != null,
+				"El avance " + id + " debe estar cargado");
+		}
 		ctx.succeed();
 	}
 

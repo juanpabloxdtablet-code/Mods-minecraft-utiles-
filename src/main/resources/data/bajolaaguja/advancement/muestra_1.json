@@ -1,0 +1,24 @@
+{
+  "parent": "bajolaaguja:root",
+  "display": {
+    "icon": {
+      "id": "bajolaaguja:fragmento_desconocido",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.bajolaaguja.muestra1.title"
+    },
+    "description": {
+      "translate": "advancement.bajolaaguja.muestra1.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "manual": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

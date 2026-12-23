@@ -243,6 +243,12 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 9 required tests passed :)`.
 - **Verificado visualmente en cliente** (Xvfb + capturas): la GUI muestra los dos botones ("Toggle mode" / "Research"); al pulsar Research la energía bajó de 100 a 84 y apareció `Discoveries: 1` + `Last find: Echo under the stone`. Capturas adjuntas al chat como proof (`gui6_mundo.png`, `gui6.png`, `gui7.png`).
 
+## Actualización (Fase 3d — avances de muestras y archivo completo)
+- Cuatro avances nuevos encadenados: `muestra_1` → `muestra_2` → `muestra_3` → `archivo_completo` (este último `goal`), con textos es/en.
+- `ModAdvancements.muestraDescubierta(player, muestra, archivoCompleto)` se llama desde el manejador C2S de `InvestigarPayload`.
+- GameTest `avancesPropiosExisten` comprueba que los 6 avances propios cargan en el servidor.
+- Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 9 required tests passed :)`.
+
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
 Estado real: la máquina básica funciona y está probada en servidor (`./gradlew runGametest`, 8 pruebas). El mod NO está terminado: faltan las fases 3 (completa), 4, 5 y 6.

@@ -46,5 +46,13 @@
   "item.bajolaaguja.brazo_aguja": "Brazo de la Aguja",
   "screen.bajolaaguja.investigar": "Investigar",
   "message.bajolaaguja.nucleo.hallazgo": "§6[Núcleo de la Aguja] §7Nueva muestra: §b%s",
-  "message.bajolaaguja.nucleo.sin_investigacion": "§6[Núcleo de la Aguja] §7Nada nuevo que investigar (o falta energía)"
+  "message.bajolaaguja.nucleo.sin_investigacion": "§6[Núcleo de la Aguja] §7Nada nuevo que investigar (o falta energía)",
+  "advancement.bajolaaguja.muestra1.title": "Eco bajo la piedra",
+  "advancement.bajolaaguja.muestra1.description": "Investiga tu primera muestra en el Núcleo.",
+  "advancement.bajolaaguja.muestra2.title": "Veta que respira",
+  "advancement.bajolaaguja.muestra2.description": "Investiga una segunda muestra.",
+  "advancement.bajolaaguja.muestra3.title": "Algo que devuelve la mirada",
+  "advancement.bajolaaguja.muestra3.description": "Investiga una tercera muestra.",
+  "advancement.bajolaaguja.archivo.title": "El archivo completo",
+  "advancement.bajolaaguja.archivo.description": "Reúne las tres muestras: la máquina sabe que hay algo debajo."
 }

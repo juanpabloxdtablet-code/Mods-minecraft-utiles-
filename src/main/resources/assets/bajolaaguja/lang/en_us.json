@@ -46,5 +46,13 @@
   "item.bajolaaguja.brazo_aguja": "Needle Arm",
   "screen.bajolaaguja.investigar": "Research",
   "message.bajolaaguja.nucleo.hallazgo": "§6[Needle Core] §7New sample: §b%s",
-  "message.bajolaaguja.nucleo.sin_investigacion": "§6[Needle Core] §7Nothing new to research (or not enough energy)"
+  "message.bajolaaguja.nucleo.sin_investigacion": "§6[Needle Core] §7Nothing new to research (or not enough energy)",
+  "advancement.bajolaaguja.muestra1.title": "Echo under the stone",
+  "advancement.bajolaaguja.muestra1.description": "Research your first sample in the Core.",
+  "advancement.bajolaaguja.muestra2.title": "A vein that breathes",
+  "advancement.bajolaaguja.muestra2.description": "Research a second sample.",
+  "advancement.bajolaaguja.muestra3.title": "Something that looks back",
+  "advancement.bajolaaguja.muestra3.description": "Research a third sample.",
+  "advancement.bajolaaguja.archivo.title": "The complete archive",
+  "advancement.bajolaaguja.archivo.description": "Gather all three samples: the machine knows something is down there."
 }
