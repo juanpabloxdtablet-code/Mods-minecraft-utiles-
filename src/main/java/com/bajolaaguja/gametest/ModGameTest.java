@@ -70,4 +70,14 @@ public class ModGameTest implements FabricGameTest {
 			"El avance raíz debe estar cargado");
 		ctx.succeed();
 	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void guiaTienePaginas(GameTestHelper ctx) {
+		net.minecraft.world.item.ItemStack guia = new net.minecraft.world.item.ItemStack(com.bajolaaguja.registry.ModItems.GUIA_AGUJA);
+		net.minecraft.world.item.component.WrittenBookContent contenido =
+			guia.get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+		ctx.assertTrue(contenido != null, "El Diario de la Aguja debe tener contenido de libro escrito");
+		ctx.assertTrue(contenido.getPages(true).size() >= 5, "El Diario debe tener al menos 5 páginas");
+		ctx.succeed();
+	}
 }

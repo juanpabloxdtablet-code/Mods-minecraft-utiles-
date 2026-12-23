@@ -26,5 +26,11 @@
   "block.bajolaaguja.cabeza_perforacion": "Drill Head",
   "item.bajolaaguja.cabeza_perforacion": "Drill Head",
   "advancement.bajolaaguja.despierta.title": "Wake the Needle",
-  "advancement.bajolaaguja.despierta.description": "Activate the machine for the first time."
+  "advancement.bajolaaguja.despierta.description": "Activate the machine for the first time.",
+  "item.bajolaaguja.guia_aguja": "Needle Journal",
+  "guia.bajolaaguja.pagina1": "If you are reading this, the machine has already chosen you.\n\nYou do not build it: you wake it.",
+  "guia.bajolaaguja.pagina2": "Craft a Needle Core and place it. Right-click opens its panel; shift-click changes the mode.",
+  "guia.bajolaaguja.pagina3": "To drill, place a Drill Head right below the Core. Without it, the needle refuses.",
+  "guia.bajolaaguja.pagina4": "Energy recharges on its own, slowly. If it runs out while working, the core breaks down.\n\nTake care of it.",
+  "guia.bajolaaguja.pagina5": "Hint: the needle does not drill for ores.\n\nIt drills to listen."
 }

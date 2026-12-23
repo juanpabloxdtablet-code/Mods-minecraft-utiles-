@@ -91,6 +91,13 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
 5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
 
+## Actualización (Fase 2f — guía en juego: Diario de la Aguja)
+- Añadido item `guia_aguja` ("Diario de la Aguja") en la pestaña creativa, con `WrittenBookContent` de 5 páginas (Componentes traducibles `guia.bajolaaguja.pagina1..5`, es/en) que explican activación, multibloque, energía y una pista de lore.
+- Textura 16x16 propia (`textures/item/guia_aguja.png`) y modelo `item/guia_aguja`.
+- Nueva prueba GameTest `guiaTienePaginas` (item registrado + contenido de libro con >=5 páginas).
+- Verificación: `./gradlew build` => **BUILD SUCCESSFUL**; `./gradlew runGametest` => `All 4 required tests passed :)` (`build/junit.xml` con 4 testcases).
+- Limitación: el libro no se ha abierto en un cliente real (headless); el contenido de las páginas es traducible y se resuelve en el cliente al abrirlo.
+
 ## Actualización (Fase 2e — pruebas automáticas en servidor real + avance de activación)
 - Añadido **Fabric GameTest** (`src/main/java/com/bajolaaguja/gametest/ModGameTest.java`) y run config `runGametest` en `build.gradle` (entrypoint `fabric-gametest` en `fabric.mod.json`). No requiere cliente/GUI: arranca un servidor de pruebas real.
 - Pruebas (3, todas pasan):

@@ -26,5 +26,11 @@
   "block.bajolaaguja.cabeza_perforacion": "Cabeza de Perforación",
   "item.bajolaaguja.cabeza_perforacion": "Cabeza de Perforación",
   "advancement.bajolaaguja.despierta.title": "Despierta la Aguja",
-  "advancement.bajolaaguja.despierta.description": "Activa la máquina por primera vez."
+  "advancement.bajolaaguja.despierta.description": "Activa la máquina por primera vez.",
+  "item.bajolaaguja.guia_aguja": "Diario de la Aguja",
+  "guia.bajolaaguja.pagina1": "Si lees esto, la máquina ya te ha elegido.\n\nNo la construyes: la despiertas.",
+  "guia.bajolaaguja.pagina2": "Fabrica un Núcleo de la Aguja y colócalo. Clic derecho abre su panel; shift+clic cambia el modo.",
+  "guia.bajolaaguja.pagina3": "Para perforar, coloca una Cabeza de Perforación justo debajo del Núcleo. Sin ella, la aguja se niega.",
+  "guia.bajolaaguja.pagina4": "La energía se recarga sola, despacio. Si se agota mientras trabaja, el núcleo se avería.\n\nCuídalo.",
+  "guia.bajolaaguja.pagina5": "Pista: la aguja no perfora por minerales.\n\nPerfora para escuchar."
 }
