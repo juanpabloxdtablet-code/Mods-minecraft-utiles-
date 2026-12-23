@@ -1,0 +1,10 @@
+{
+  "itemGroup.bajolaaguja": "Bajo la Aguja",
+  "block.bajolaaguja.nucleo_aguja": "Núcleo de la Aguja",
+  "block.bajolaaguja.bloque_maquina": "Bloque de Máquina",
+  "item.bajolaaguja.fragmento_desconocido": "Fragmento Desconocido",
+  "item.bajolaaguja.nucleo_aguja": "Núcleo de la Aguja",
+  "item.bajolaaguja.bloque_maquina": "Bloque de Máquina",
+  "advancement.bajolaaguja.root.title": "Bajo la Aguja",
+  "advancement.bajolaaguja.root.description": "Fabrica un Núcleo de la Aguja y despierta la máquina."
+}

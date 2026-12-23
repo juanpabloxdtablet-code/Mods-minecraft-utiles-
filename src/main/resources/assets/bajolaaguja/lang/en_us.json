@@ -1,0 +1,10 @@
+{
+  "itemGroup.bajolaaguja": "Beneath the Needle",
+  "block.bajolaaguja.nucleo_aguja": "Needle Core",
+  "block.bajolaaguja.bloque_maquina": "Machine Casing",
+  "item.bajolaaguja.fragmento_desconocido": "Unknown Fragment",
+  "item.bajolaaguja.nucleo_aguja": "Needle Core",
+  "item.bajolaaguja.bloque_maquina": "Machine Casing",
+  "advancement.bajolaaguja.root.title": "Beneath the Needle",
+  "advancement.bajolaaguja.root.description": "Craft a Needle Core and awaken the machine."
+}

@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "bajolaaguja:nucleo_aguja",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.bajolaaguja.root.title"
+    },
+    "description": {
+      "translate": "advancement.bajolaaguja.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene_nucleo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "bajolaaguja:nucleo_aguja"
+          }
+        ]
+      }
+    }
+  }
+}

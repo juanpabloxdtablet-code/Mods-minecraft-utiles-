@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "bajolaaguja",
+	"version": "${version}",
+	"name": "Bajo la Aguja",
+	"description": "Despierta una máquina de investigación colosal que perfora el mundo. Cada hallazgo la hace crecer... y revela que bajo la tierra hay algo que no debía despertarse.",
+	"authors": [
+		"Equipo Bajo la Aguja"
+	],
+	"contact": {
+		"sources": "https://github.com/example/bajolaaguja"
+	},
+	"license": "MIT",
+	"icon": "assets/bajolaaguja/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.bajolaaguja.BajoLaAguja"
+		],
+		"client": [
+			"com.bajolaaguja.client.BajoLaAgujaClient"
+		]
+	},
+	"mixins": [
+		"bajolaaguja.mixins.json",
+		{
+			"config": "bajolaaguja.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

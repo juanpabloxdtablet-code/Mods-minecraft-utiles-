@@ -1,0 +1,45 @@
+package com.bajolaaguja.registry;
+
+import com.bajolaaguja.BajoLaAguja;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+public class ModItems {
+	public static final ResourceKey<CreativeModeTab> GRUPO_BAJO_LA_AGUJA = ResourceKey.create(
+		Registries.CREATIVE_MODE_TAB, BajoLaAguja.id("bajolaaguja"));
+
+	public static final Item NUCLEO_AGUJA = register("nucleo_aguja",
+		new BlockItem(ModBlocks.NUCLEO_AGUJA, new Item.Properties()));
+	public static final Item BLOQUE_MAQUINA = register("bloque_maquina",
+		new BlockItem(ModBlocks.BLOQUE_MAQUINA, new Item.Properties()));
+
+	public static final Item FRAGMENTO_DESCONOCIDO = register("fragmento_desconocido",
+		new Item(new Item.Properties().stacksTo(64)));
+
+	private static Item register(String name, Item item) {
+		return Registry.register(BuiltInRegistries.ITEM, BajoLaAguja.id(name), item);
+	}
+
+	public static void register() {
+		CreativeModeTab tab = FabricItemGroup.builder()
+			.icon(() -> new ItemStack(NUCLEO_AGUJA))
+			.title(Component.translatable("itemGroup.bajolaaguja"))
+			.displayItems((params, output) -> {
+				output.accept(NUCLEO_AGUJA);
+				output.accept(BLOQUE_MAQUINA);
+				output.accept(FRAGMENTO_DESCONOCIDO);
+			})
+			.build();
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, GRUPO_BAJO_LA_AGUJA, tab);
+		BajoLaAguja.LOGGER.info("[Bajo la Aguja] Registrando items y pestaña creativa.");
+	}
+}
