@@ -249,6 +249,14 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - GameTest `avancesPropiosExisten` comprueba que los 6 avances propios cargan en el servidor.
 - Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 9 required tests passed :)`.
 
+## Actualización (Fase 4a — primer jefe: Vigía de la Aguja)
+- Nueva entidad `bajolaaguja:vigia_aguja` (`com.bajolaaguja.entity.VigiaAgujaEntity`): extiende `Zombie` (IA vanilla por ahora), 200 de vida, 12 de ataque, 8 de armadura, barra de jefe propia (`ServerBossEvent`) visible para los jugadores cercanos.
+- Registro `ModEntities` (+ `FabricDefaultAttributeRegistry`), huevo de invocación en la pestaña creativa, renderer cliente `VigiaAgujaRenderer` (modelo de zombi con textura propia 64x64 `textures/entity/vigia_aguja.png`) registrado con `EntityRendererRegistry` de Fabric.
+- Textos es/en: `entity.bajolaaguja.vigia_aguja` = "Vigía de la Aguja" / "Needle Watcher".
+- GameTest `jefeSeInvoca`: lo invoca en el mundo de pruebas y comprueba 200 de vida y 12 de daño.
+- Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 10 required tests passed :)`.
+- Limitaciones: comportamiento propio del jefe (fases, ataques especiales), sonidos, loot table y animaciones aún pendientes; el modelo reutiliza la geometría de zombi hasta la fase de arte.
+
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
 Estado real: la máquina básica funciona y está probada en servidor (`./gradlew runGametest`, 8 pruebas). El mod NO está terminado: faltan las fases 3 (completa), 4, 5 y 6.

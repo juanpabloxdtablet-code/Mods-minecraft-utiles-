@@ -31,6 +31,9 @@ public class ModItems {
 	public static final Item BRAZO_AGUJA = register("brazo_aguja",
 		new BlockItem(ModBlocks.BRAZO_AGUJA, new Item.Properties()));
 
+	public static final Item VIGIA_AGUJA_SPAWN_EGG = register("vigia_aguja_spawn_egg",
+		new net.minecraft.world.item.SpawnEggItem(ModEntities.VIGIA_AGUJA, 0x5a3a1e, 0x7fd7ff, new Item.Properties()));
+
 	public static final Item FRAGMENTO_DESCONOCIDO = register("fragmento_desconocido",
 		new Item(new Item.Properties().stacksTo(64)));
 
@@ -64,6 +67,7 @@ public class ModItems {
 				output.accept(CABEZA_PERFORACION);
 				output.accept(BRAZO_AGUJA);
 				output.accept(GUIA_AGUJA);
+				output.accept(VIGIA_AGUJA_SPAWN_EGG);
 				output.accept(FRAGMENTO_DESCONOCIDO);
 			})
 			.build();

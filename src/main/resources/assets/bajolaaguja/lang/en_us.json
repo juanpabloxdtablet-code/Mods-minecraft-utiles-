@@ -54,5 +54,7 @@
   "advancement.bajolaaguja.muestra3.title": "Something that looks back",
   "advancement.bajolaaguja.muestra3.description": "Research a third sample.",
   "advancement.bajolaaguja.archivo.title": "The complete archive",
-  "advancement.bajolaaguja.archivo.description": "Gather all three samples: the machine knows something is down there."
+  "advancement.bajolaaguja.archivo.description": "Gather all three samples: the machine knows something is down there.",
+  "entity.bajolaaguja.vigia_aguja": "Needle Watcher",
+  "item.bajolaaguja.vigia_aguja_spawn_egg": "Spawn Needle Watcher"
 }

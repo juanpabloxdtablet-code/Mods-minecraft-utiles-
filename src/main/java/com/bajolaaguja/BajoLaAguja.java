@@ -2,6 +2,7 @@ package com.bajolaaguja;
 
 import com.bajolaaguja.registry.ModBlockEntities;
 import com.bajolaaguja.registry.ModBlocks;
+import com.bajolaaguja.registry.ModEntities;
 import com.bajolaaguja.registry.ModItems;
 import com.bajolaaguja.registry.ModMenuTypes;
 import com.bajolaaguja.registry.ModNetworking;
@@ -18,6 +19,7 @@ public class BajoLaAguja implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.register();
+		ModEntities.register();
 		ModBlockEntities.register();
 		ModMenuTypes.register();
 		ModNetworking.register();

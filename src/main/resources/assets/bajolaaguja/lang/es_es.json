@@ -54,5 +54,7 @@
   "advancement.bajolaaguja.muestra3.title": "Algo que devuelve la mirada",
   "advancement.bajolaaguja.muestra3.description": "Investiga una tercera muestra.",
   "advancement.bajolaaguja.archivo.title": "El archivo completo",
-  "advancement.bajolaaguja.archivo.description": "Reúne las tres muestras: la máquina sabe que hay algo debajo."
+  "advancement.bajolaaguja.archivo.description": "Reúne las tres muestras: la máquina sabe que hay algo debajo.",
+  "entity.bajolaaguja.vigia_aguja": "Vigía de la Aguja",
+  "item.bajolaaguja.vigia_aguja_spawn_egg": "Generar Vigía de la Aguja"
 }

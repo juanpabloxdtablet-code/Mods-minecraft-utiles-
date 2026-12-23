@@ -107,6 +107,17 @@ public class ModGameTest implements FabricGameTest {
 	}
 
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void jefeSeInvoca(GameTestHelper ctx) {
+		com.bajolaaguja.entity.VigiaAgujaEntity jefe =
+			ctx.spawn(com.bajolaaguja.registry.ModEntities.VIGIA_AGUJA, new BlockPos(4, 2, 4));
+		ctx.assertTrue(jefe != null, "El jefe debe invocarse");
+		ctx.assertTrue(jefe.getMaxHealth() == 200.0f, "El jefe debe tener 200 de vida (era " + jefe.getMaxHealth() + ")");
+		ctx.assertTrue(jefe.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) == 12.0,
+			"El jefe debe pegar 12");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void investigaGastaEnergia(GameTestHelper ctx) {
 		BlockPos pos = new BlockPos(6, 2, 2);
 		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
