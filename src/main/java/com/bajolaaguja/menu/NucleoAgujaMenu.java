@@ -16,7 +16,7 @@ public class NucleoAgujaMenu extends AbstractContainerMenu {
 	private final net.minecraft.core.BlockPos pos;
 
 	public NucleoAgujaMenu(int containerId, Inventory playerInventory) {
-		this(containerId, playerInventory, new SimpleContainerData(7), ContainerLevelAccess.NULL, net.minecraft.core.BlockPos.ZERO);
+		this(containerId, playerInventory, new SimpleContainerData(9), ContainerLevelAccess.NULL, net.minecraft.core.BlockPos.ZERO);
 	}
 
 	public NucleoAgujaMenu(int containerId, Inventory playerInventory, ContainerData data, ContainerLevelAccess access) {
@@ -25,7 +25,7 @@ public class NucleoAgujaMenu extends AbstractContainerMenu {
 
 	public NucleoAgujaMenu(int containerId, Inventory playerInventory, ContainerData data, ContainerLevelAccess access, net.minecraft.core.BlockPos pos) {
 		super(ModMenuTypes.NUCLEO_AGUJA, containerId);
-		checkContainerDataCount(data, 7);
+		checkContainerDataCount(data, 9);
 		this.data = data;
 		this.access = access;
 		this.pos = pos;
@@ -36,6 +36,8 @@ public class NucleoAgujaMenu extends AbstractContainerMenu {
 	public int getProgreso() { return data.get(1); }
 	public int getModo() { return data.get(2); }
 	public int getEtapa() { return data.get(6); }
+	public int getDescubrimientos() { return data.get(7); }
+	public int getUltimoHallazgo() { return data.get(8); }
 	public net.minecraft.core.BlockPos getPos() {
 		if (pos.equals(net.minecraft.core.BlockPos.ZERO)) {
 			return new net.minecraft.core.BlockPos(data.get(3), data.get(4), data.get(5));

@@ -57,6 +57,9 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	private Modo modo = Modo.APAGADA;
 	private int energia = 0;
 	private int progresoPerforacion = 0;
+	/** Archivo de descubrimientos de la máquina (Fase 3). */
+	private int descubrimientos = 0;
+	private int ultimoHallazgo = 0;
 	public static final int ENERGIA_MAX = 100;
 	public static final int COSTE_ESCUCHA = 1;
 	public static final int COSTE_PERFORACION = 2;
@@ -72,6 +75,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				case 4 -> worldPosition.getY();
 				case 5 -> worldPosition.getZ();
 				case 6 -> etapa();
+				case 7 -> descubrimientos;
+				case 8 -> ultimoHallazgo;
 				default -> 0;
 			};
 		}
@@ -88,7 +93,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 
 		@Override
 		public int getCount() {
-			return 7;
+			return 9;
 		}
 	};
 
@@ -137,6 +142,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 						if (be.progresoPerforacion >= 100) {
 							be.progresoPerforacion = 0;
 							be.modo = Modo.ESCUCHANDO;
+							be.descubrimientos++;
+							be.ultimoHallazgo = 1 + ((be.descubrimientos - 1) % 3);
 							level.playSound(null, pos, ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.8f, 1.2f);
 							// La perforación completa expulsa un Fragmento Desconocido (material para recargar/investigar)
 							net.minecraft.world.entity.item.ItemEntity hallazgo = new net.minecraft.world.entity.item.ItemEntity(
@@ -237,6 +244,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	public Modo getModo() { return modo; }
 	public int getEnergia() { return energia; }
 	public int getProgresoPerforacion() { return progresoPerforacion; }
+	public int getDescubrimientos() { return descubrimientos; }
+	public int getUltimoHallazgo() { return ultimoHallazgo; }
 	public ContainerData getData() { return data; }
 
 	@Override
@@ -255,6 +264,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		tag.putString("Modo", modo.name());
 		tag.putInt("Energia", energia);
 		tag.putInt("Progreso", progresoPerforacion);
+		tag.putInt("Descubrimientos", descubrimientos);
+		tag.putInt("UltimoHallazgo", ultimoHallazgo);
 	}
 
 	@Override
@@ -267,6 +278,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		}
 		this.energia = Math.max(0, Math.min(ENERGIA_MAX, tag.getInt("Energia")));
 		this.progresoPerforacion = Math.max(0, tag.getInt("Progreso"));
+		this.descubrimientos = Math.max(0, tag.getInt("Descubrimientos"));
+		this.ultimoHallazgo = Math.max(0, tag.getInt("UltimoHallazgo"));
 	}
 
 }

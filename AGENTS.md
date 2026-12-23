@@ -8,8 +8,10 @@ Mod para Minecraft Java 1.21.1 (Fabric Loader + Fabric API, Java 21) llamado **B
 Fantasía: el jugador despierta una máquina de investigación colosal con una aguja que perfora el mundo. La máquina escucha, escanea y aprende. Cada hallazgo la hace crecer y revela que bajo la tierra hay algo que no debía despertarse. Tono: asombro, misterio, tensión.
 
 ## Estado actual (fase)
-- **Fase 1 (Proyecto base) — EN CURSO / base compilable lograda.**
-- Fases siguientes NO iniciadas: máquina funcional completa, investigación/progresión, mundo/criaturas/transformación, arte/sonido/jefes/final, pruebas/rendimiento.
+- **Fase 1 (Proyecto base) — COMPLETADA** (compila y tiene contenido mínimo jugable).
+- **Fase 2 (Máquina básica) — MUY AVANZADA**: núcleo con estados/energía/progreso, GUI + red C2S, BER placeholder, cabeza de perforación, multibloque por etapas, sonidos propios, i18n, avances y 7 GameTests en servidor real. Falta: prueba manual en cliente, modelo/renderer propio, columna/brazos.
+- **Fase 3 (Investigación/progresión) — INICIADA solo como semilla**: el núcleo lleva un archivo de descubrimientos (contador + último hallazgo) visible en GUI y persistido en NBT.
+- Fases 4-6 NO iniciadas: mundo/criaturas/transformación, arte/sonido/jefes/final, pruebas/rendimiento completas.
 
 ## Qué hay hecho
 - Proyecto Fabric 1.21.1 configurado y **compila** (`./gradlew build` exitoso).
@@ -90,6 +92,14 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 3. Mejorar renderer con modelo propio (no bloques vanilla) y preparar GeckoLib/animaciones en Fase 5.
 4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
 5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
+
+## Actualización (Fase 3 semilla — archivo de descubrimientos)
+- `NucleoAgujaBlockEntity` guarda `descubrimientos` y `ultimoHallazgo` (NBT: `Descubrimientos`, `UltimoHallazgo`). Cada perforación completada incrementa el contador y fija el último hallazgo (1..3, ciclando por ahora).
+- Sincronizado por `ContainerData` (índices 7 y 8) y mostrado en la GUI (`screen.bajolaaguja.descubrimientos` / `.ultimo`, textos `hallazgo.bajolaaguja.1..3`, es/en).
+- El Diario de la Aguja tiene una página 6 sobre el archivo.
+- `perforarProduceFragmento` ahora también comprueba: 1 descubrimiento anotado, índice 1, y persistencia NBT tras guardar/cargar.
+- Verificación: `./gradlew build` => **BUILD SUCCESSFUL**; `./gradlew runGametest` => `All 7 required tests passed :)`.
+- Siguiente paso natural de Fase 3: sustituir el ciclo por un árbol de investigación real (requisitos, desbloqueo de recetas) y una GUI con pestañas de muestras/archivo/árbol.
 
 ## Actualización (Fase 2h — bucle de juego: perforar → fragmento → recargar)
 - Al completar 100% de perforación, el núcleo ahora **suelta un Fragmento Desconocido** (`ItemEntity`, con pickup delay) además de volver a ESCUCHANDO.

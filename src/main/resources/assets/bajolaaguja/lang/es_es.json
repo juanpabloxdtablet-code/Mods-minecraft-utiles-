@@ -34,5 +34,11 @@
   "guia.bajolaaguja.pagina4": "La energía se recarga sola, despacio. Si se agota mientras trabaja, el núcleo se avería.\n\nCuídalo.",
   "guia.bajolaaguja.pagina5": "Pista: la aguja no perfora por minerales.\n\nPerfora para escuchar.",
   "screen.bajolaaguja.etapa": "Etapa de la máquina",
-  "message.bajolaaguja.nucleo.recarga": "§6[Núcleo de la Aguja] §7El fragmento se disuelve: §e+%s§7 de energía"
+  "message.bajolaaguja.nucleo.recarga": "§6[Núcleo de la Aguja] §7El fragmento se disuelve: §e+%s§7 de energía",
+  "screen.bajolaaguja.descubrimientos": "Descubrimientos",
+  "screen.bajolaaguja.ultimo": "Último hallazgo",
+  "hallazgo.bajolaaguja.1": "Eco bajo la piedra",
+  "hallazgo.bajolaaguja.2": "Veta que respira",
+  "hallazgo.bajolaaguja.3": "Algo que devuelve la mirada",
+  "guia.bajolaaguja.pagina6": "Cada perforación completa deja un Fragmento y anota un hallazgo en el archivo del Núcleo.\n\nEl archivo te muestra con qué te vas topando."
 }

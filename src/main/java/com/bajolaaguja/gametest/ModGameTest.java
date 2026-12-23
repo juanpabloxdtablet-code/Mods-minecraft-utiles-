@@ -91,6 +91,13 @@ public class ModGameTest implements FabricGameTest {
 				.count();
 			String diag = "modo=" + nucleo.getModo() + " prog=" + nucleo.getProgresoPerforacion() + " energia=" + nucleo.getEnergia();
 			ctx.assertTrue(fragmentos > 0, "Completar la perforación debe soltar un Fragmento Desconocido (" + diag + ")");
+			ctx.assertTrue(nucleo.getDescubrimientos() == 1, "Debe anotarse 1 descubrimiento (era " + nucleo.getDescubrimientos() + ")");
+			ctx.assertTrue(nucleo.getUltimoHallazgo() == 1, "El primer hallazgo debe ser el índice 1");
+			net.minecraft.nbt.CompoundTag tag = nucleo.saveWithoutMetadata(ctx.getLevel().registryAccess());
+			NucleoAgujaBlockEntity copia = new NucleoAgujaBlockEntity(absoluto, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+			copia.loadWithComponents(tag, ctx.getLevel().registryAccess());
+			ctx.assertTrue(copia.getDescubrimientos() == 1 && copia.getUltimoHallazgo() == 1,
+				"El archivo de descubrimientos debe persistir en NBT");
 			ctx.succeed();
 		});
 	}

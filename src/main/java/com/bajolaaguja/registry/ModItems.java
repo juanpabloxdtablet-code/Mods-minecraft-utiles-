@@ -42,7 +42,8 @@ public class ModItems {
 			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina2")),
 			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina3")),
 			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina4")),
-			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina5"))
+			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina5")),
+			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina6"))
 		);
 		return new WrittenBookContent(Filterable.passThrough("Bajo la Aguja"), "La Máquina", 0, paginas, true);
 	}
