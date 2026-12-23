@@ -14,6 +14,7 @@ public class ModEntities {
 		BajoLaAguja.id("vigia_aguja"),
 		EntityType.Builder.of(VigiaAgujaEntity::new, MobCategory.MONSTER)
 			.sized(0.7f, 2.1f)
+			.fireImmune()
 			.clientTrackingRange(10)
 			.build("vigia_aguja"));
 

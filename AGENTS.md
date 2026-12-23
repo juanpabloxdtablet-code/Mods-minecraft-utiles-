@@ -256,6 +256,7 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - GameTest `jefeSeInvoca`: lo invoca en el mundo de pruebas y comprueba 200 de vida y 12 de daño.
 - Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 10 required tests passed :)`.
 - Limitaciones: comportamiento propio del jefe (fases, ataques especiales), sonidos, loot table y animaciones aún pendientes; el modelo reutiliza la geometría de zombi hasta la fase de arte.
+- **Verificado visualmente en cliente**: la barra de jefe "Needle Watcher" aparece en pantalla y el Vigía se ve en el mundo (capturas `jefe1.png`/`jefe6.png` adjuntas como proof). Se añadió `.fireImmune()` porque el jefe (IA de zombi) se quemaba con el sol de día.
 
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
