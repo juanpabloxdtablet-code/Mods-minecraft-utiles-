@@ -15,7 +15,7 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 	public NucleoAgujaScreen(NucleoAgujaMenu menu, Inventory playerInventory, Component title) {
 		super(menu, playerInventory, title);
 		this.imageWidth = 176;
-		this.imageHeight = 140;
+		this.imageHeight = 160;
 	}
 
 	@Override
@@ -27,7 +27,7 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 			if (!this.menu.getPos().equals(net.minecraft.core.BlockPos.ZERO)) {
 				ClientPlayNetworking.send(new ToggleNucleoPayload(this.menu.getPos()));
 			}
-		}).bounds(x + 20, y + 104, 136, 20).build();
+		}).bounds(x + 20, y + 126, 136, 18).build();
 		this.addRenderableWidget(this.botonAlternar);
 	}
 
@@ -91,12 +91,12 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 		g.drawString(this.font, Component.translatable("screen.bajolaaguja.energia").getString() + ": " + menu.getEnergia() + "/100", x + 12, y + 38, 0xFFDDD2C0, false);
 		g.drawString(this.font, Component.translatable("screen.bajolaaguja.progreso").getString() + ": " + menu.getProgreso() + "%", x + 12, y + 68, 0xFFDDD2C0, false);
 		g.drawString(this.font, Component.translatable("screen.bajolaaguja.etapa").getString() + ": " + menu.getEtapa() + "/3", x + 12, y + 90, 0xFFE6C88A, false);
-		g.drawString(this.font, Component.translatable("screen.bajolaaguja.descubrimientos").getString() + ": " + menu.getDescubrimientos(), x + 12, y + 100, 0xFF9FD7B0, false);
+		g.drawString(this.font, Component.translatable("screen.bajolaaguja.descubrimientos").getString() + ": " + menu.getDescubrimientos(), x + 12, y + 102, 0xFF9FD7B0, false);
 		if (menu.getUltimoHallazgo() > 0) {
 			g.drawString(this.font, Component.translatable("screen.bajolaaguja.ultimo").getString() + ": "
-				+ Component.translatable("hallazgo.bajolaaguja." + menu.getUltimoHallazgo()).getString(), x + 12, y + 110, 0xFF9FD7B0, false);
+				+ Component.translatable("hallazgo.bajolaaguja." + menu.getUltimoHallazgo()).getString(), x + 12, y + 114, 0xFF9FD7B0, false);
 		}
-		g.drawString(this.font, Component.translatable("screen.bajolaaguja.ayuda").getString(), x + 12, y + 128, 0xFF9A8A78, false);
+		g.drawString(this.font, Component.translatable("screen.bajolaaguja.ayuda").getString(), x + 12, y + 148, 0xFF9A8A78, false);
 	}
 
 	@Override

@@ -216,6 +216,18 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - Verificación: `./gradlew build` => **BUILD SUCCESSFUL**; `./gradlew runGametest` => `All 8 required tests passed :)`.
 - Limitación: el brazo es un bloque cúbico placeholder (sin modelo de brazo real); la etapa 3 solo se ha verificado en servidor.
 
+## Actualización (Fase 2k — PRIMERA VERIFICACIÓN VISUAL REAL EN CLIENTE)
+- Se arrancó el cliente real en Xvfb (`DISPLAY=:99 ./gradlew runClient --args="--quickPlaySingleplayer mundo"`) y se capturaron pantallas con `ffmpeg -f x11grab`. La automatización de clics/teclas se hizo con un mini controlador Java AWT Robot (`/tmp/opencode/robot/RobotCli.java`, fuera del repo) porque no hay `xdotool`.
+- Escena montada con un datapack de mundo (`run/saves/mundo/datapacks/escena`, fuera del repo): coloca núcleo, cabeza, 2 bloques de máquina y brazo, y da el Diario.
+- **Verificado visualmente**:
+  - El cliente MC 1.21.1/Fabric (modded) arranca y renderiza.
+  - Los bloques propios se ven en el mundo con sus texturas.
+  - Clic derecho en el Núcleo abre la GUI propia ("Needle Core", modo, energía 100/100, progreso, etapa 2/3, descubrimientos, botón).
+  - El botón "Toggle mode" envía el paquete C2S y el servidor cambia el modo (OFF → LISTENING → DRILLING) con mensaje en chat.
+  - El avance `despierta_la_maquina` se muestra en pantalla ("Goal Reached! Wake the Needle").
+- **Fallo visual encontrado y corregido**: la línea de descubrimientos se solapaba con el botón; se rehízo el layout de `NucleoAgujaScreen` (imageHeight 160, botón en y+126, ayuda en y+148). Verificado con nueva captura: sin solapes.
+- Limitaciones: el BER de la aguja no se distingue desde la vista del bloque (placeholder dentro del bloque); no hay audio (OpenAL no disponible en Xvfb). El datapack y el robot son herramientas de prueba, no forman parte del mod.
+
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
 Estado real: la máquina básica funciona y está probada en servidor (`./gradlew runGametest`, 8 pruebas). El mod NO está terminado: faltan las fases 3 (completa), 4, 5 y 6.
