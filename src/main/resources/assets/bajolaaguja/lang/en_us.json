@@ -31,7 +31,7 @@
   "guia.bajolaaguja.pagina1": "If you are reading this, the machine has already chosen you.\n\nYou do not build it: you wake it.",
   "guia.bajolaaguja.pagina2": "Craft a Needle Core and place it. Right-click opens its panel; shift-click changes the mode.",
   "guia.bajolaaguja.pagina3": "To drill, place a Drill Head right below the Core. Without it, the needle refuses.",
-  "guia.bajolaaguja.pagina4": "Energy recharges on its own, slowly. If it runs out while working, the core breaks down.\n\nTake care of it.",
+  "guia.bajolaaguja.pagina4": "Energy recharges on its own, slowly. If it runs out while working, the core breaks down.\n\nWith a Fragment you can recharge or repair it.",
   "guia.bajolaaguja.pagina5": "Hint: the needle does not drill for ores.\n\nIt drills to listen.",
   "screen.bajolaaguja.etapa": "Machine stage",
   "message.bajolaaguja.nucleo.recarga": "§6[Needle Core] §7The fragment dissolves: §e+%s§7 energy",
@@ -40,5 +40,6 @@
   "hallazgo.bajolaaguja.1": "Echo under the stone",
   "hallazgo.bajolaaguja.2": "A vein that breathes",
   "hallazgo.bajolaaguja.3": "Something that looks back",
-  "guia.bajolaaguja.pagina6": "Every completed drilling leaves a Fragment and records a find in the Core's archive.\n\nThe archive shows you what you keep running into."
+  "guia.bajolaaguja.pagina6": "Every completed drilling leaves a Fragment and records a find in the Core's archive.\n\nThe archive shows you what you keep running into.",
+  "message.bajolaaguja.nucleo.reparada": "§6[Needle Core] §7The machine breathes again: §arepaired"
 }

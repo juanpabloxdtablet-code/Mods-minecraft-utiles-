@@ -103,6 +103,27 @@ public class ModGameTest implements FabricGameTest {
 	}
 
 	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void reparaAveriada(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(5, 2, 2);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		nucleo.getData().set(0, 10);
+		nucleo.getData().set(2, NucleoAgujaBlockEntity.Modo.AVERIADA.ordinal());
+
+		net.minecraft.world.entity.player.Player jugador = ctx.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+		jugador.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+			new net.minecraft.world.item.ItemStack(com.bajolaaguja.registry.ModItems.FRAGMENTO_DESCONOCIDO));
+		ctx.useBlock(pos, jugador);
+
+		ctx.assertTrue(nucleo.getModo() == NucleoAgujaBlockEntity.Modo.APAGADA,
+			"Un fragmento debe reparar la máquina averiada (modo=" + nucleo.getModo() + ")");
+		ctx.assertTrue(nucleo.getEnergia() == 50, "La reparación debe dar +40 de energía (era " + nucleo.getEnergia() + ")");
+		ctx.assertTrue(jugador.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND).isEmpty(),
+			"La reparación debe consumir el fragmento");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void recargaConFragmento(GameTestHelper ctx) {
 		BlockPos pos = new BlockPos(2, 2, 5);
 		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());

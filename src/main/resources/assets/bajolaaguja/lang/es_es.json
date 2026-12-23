@@ -31,7 +31,7 @@
   "guia.bajolaaguja.pagina1": "Si lees esto, la máquina ya te ha elegido.\n\nNo la construyes: la despiertas.",
   "guia.bajolaaguja.pagina2": "Fabrica un Núcleo de la Aguja y colócalo. Clic derecho abre su panel; shift+clic cambia el modo.",
   "guia.bajolaaguja.pagina3": "Para perforar, coloca una Cabeza de Perforación justo debajo del Núcleo. Sin ella, la aguja se niega.",
-  "guia.bajolaaguja.pagina4": "La energía se recarga sola, despacio. Si se agota mientras trabaja, el núcleo se avería.\n\nCuídalo.",
+  "guia.bajolaaguja.pagina4": "La energía se recarga sola, despacio. Si se agota mientras trabaja, el núcleo se avería.\n\nCon un Fragmento puedes recargarlo o repararlo.",
   "guia.bajolaaguja.pagina5": "Pista: la aguja no perfora por minerales.\n\nPerfora para escuchar.",
   "screen.bajolaaguja.etapa": "Etapa de la máquina",
   "message.bajolaaguja.nucleo.recarga": "§6[Núcleo de la Aguja] §7El fragmento se disuelve: §e+%s§7 de energía",
@@ -40,5 +40,6 @@
   "hallazgo.bajolaaguja.1": "Eco bajo la piedra",
   "hallazgo.bajolaaguja.2": "Veta que respira",
   "hallazgo.bajolaaguja.3": "Algo que devuelve la mirada",
-  "guia.bajolaaguja.pagina6": "Cada perforación completa deja un Fragmento y anota un hallazgo en el archivo del Núcleo.\n\nEl archivo te muestra con qué te vas topando."
+  "guia.bajolaaguja.pagina6": "Cada perforación completa deja un Fragmento y anota un hallazgo en el archivo del Núcleo.\n\nEl archivo te muestra con qué te vas topando.",
+  "message.bajolaaguja.nucleo.reparada": "§6[Núcleo de la Aguja] §7La máquina vuelve a respirar: §areparada"
 }

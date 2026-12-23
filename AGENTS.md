@@ -93,6 +93,13 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
 5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
 
+## Actualización (Fase 2i — reparación de la máquina averiada)
+- `NucleoAgujaBlockEntity.reparar()`: si el modo es AVERIADA, vuelve a APAGADA, resetea el progreso y da +40 de energía.
+- Usar un Fragmento Desconocido sobre un núcleo averiado lo repara (mensaje `message.bajolaaguja.nucleo.reparada`); si no está averiado, sigue recargando +30.
+- Nueva prueba GameTest `reparaAveriada` (mock player en supervivencia: repara, +40, consume el fragmento).
+- Verificación: `./gradlew build` => **BUILD SUCCESSFUL**; `./gradlew runGametest` => `All 8 required tests passed :)`.
+- Limitación: sin prueba manual en cliente.
+
 ## Actualización (Fase 3 semilla — archivo de descubrimientos)
 - `NucleoAgujaBlockEntity` guarda `descubrimientos` y `ultimoHallazgo` (NBT: `Descubrimientos`, `UltimoHallazgo`). Cada perforación completada incrementa el contador y fija el último hallazgo (1..3, ciclando por ahora).
 - Sincronizado por `ContainerData` (índices 7 y 8) y mostrado en la GUI (`screen.bajolaaguja.descubrimientos` / `.ultimo`, textos `hallazgo.bajolaaguja.1..3`, es/en).

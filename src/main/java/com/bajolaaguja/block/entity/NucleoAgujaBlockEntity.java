@@ -235,6 +235,18 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		return this.energia - antes;
 	}
 
+	/** Repara una máquina averiada. Devuelve false si no estaba averiada. */
+	public boolean reparar() {
+		if (this.modo != Modo.AVERIADA) {
+			return false;
+		}
+		this.modo = Modo.APAGADA;
+		this.progresoPerforacion = 0;
+		this.energia = Math.min(ENERGIA_MAX, this.energia + 40);
+		setChanged();
+		return true;
+	}
+
 	public Component resumenEstado() {
 		return Component.translatable("message.bajolaaguja.nucleo.estado",
 			Component.translatable("mode.bajolaaguja." + this.modo.clave()),

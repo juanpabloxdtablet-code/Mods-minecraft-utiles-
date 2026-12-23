@@ -52,12 +52,17 @@ public class NucleoAgujaBlock extends BaseEntityBlock {
 			// Insertar un Fragmento Desconocido para recargar la máquina
 			net.minecraft.world.item.ItemStack enMano = player.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND);
 			if (enMano.is(com.bajolaaguja.registry.ModItems.FRAGMENTO_DESCONOCIDO)) {
-				int ganada = nucleo.recargar(30);
+				boolean reparada = nucleo.reparar();
+				int ganada = reparada ? 0 : nucleo.recargar(30);
 				if (!player.getAbilities().instabuild) {
 					enMano.shrink(1);
 				}
-				level.playSound(null, pos, com.bajolaaguja.registry.ModSounds.NUCLEO_PULSO, SoundSource.BLOCKS, 0.6f, 1.4f);
-				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.recarga", ganada), false);
+				level.playSound(null, pos, com.bajolaaguja.registry.ModSounds.NUCLEO_PULSO, SoundSource.BLOCKS, 0.6f, reparada ? 0.8f : 1.4f);
+				if (reparada) {
+					player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.reparada"), false);
+				} else {
+					player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.recarga", ganada), false);
+				}
 				player.displayClientMessage(nucleo.resumenEstado(), false);
 				return InteractionResult.CONSUME;
 			}
