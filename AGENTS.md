@@ -228,6 +228,12 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - **Fallo visual encontrado y corregido**: la línea de descubrimientos se solapaba con el botón; se rehízo el layout de `NucleoAgujaScreen` (imageHeight 160, botón en y+126, ayuda en y+148). Verificado con nueva captura: sin solapes.
 - Limitaciones: el BER de la aguja no se distingue desde la vista del bloque (placeholder dentro del bloque); no hay audio (OpenAL no disponible en Xvfb). El datapack y el robot son herramientas de prueba, no forman parte del mod.
 
+## Actualización (Fase 3b — muestras únicas en el archivo)
+- El archivo usa ahora una máscara de bits `mascaraHallazgos` (NBT `MascaraHallazgos`) con `TOTAL_HALLAZGOS = 3`: cada perforación anota la siguiente muestra no descubierta (sin repetir) en `anotarHallazgo()`.
+- `getDescubrimientos()` = número de bits; `getUltimoHallazgo()` = índice 1..3 de la última muestra.
+- Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 8 required tests passed :)`.
+- **Nota de entorno**: tras el reinicio de la máquina por el resize, la caché de configuración de Gradle quedó inválida (`release version 21 not supported`). Solución: usar `--no-configuration-cache` (o borrar `.gradle/configuration-cache`).
+
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
 Estado real: la máquina básica funciona y está probada en servidor (`./gradlew runGametest`, 8 pruebas). El mod NO está terminado: faltan las fases 3 (completa), 4, 5 y 6.

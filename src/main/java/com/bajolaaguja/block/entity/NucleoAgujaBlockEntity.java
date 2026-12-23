@@ -57,8 +57,9 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	private Modo modo = Modo.APAGADA;
 	private int energia = 0;
 	private int progresoPerforacion = 0;
-	/** Archivo de descubrimientos de la máquina (Fase 3). */
-	private int descubrimientos = 0;
+	/** Archivo de descubrimientos de la máquina (Fase 3): máscara de bits de muestras descubiertas. */
+	public static final int TOTAL_HALLAZGOS = 3;
+	private int mascaraHallazgos = 0;
 	private int ultimoHallazgo = 0;
 	public static final int ENERGIA_MAX = 100;
 	public static final int COSTE_ESCUCHA = 1;
@@ -75,7 +76,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				case 4 -> worldPosition.getY();
 				case 5 -> worldPosition.getZ();
 				case 6 -> etapa();
-				case 7 -> descubrimientos;
+				case 7 -> Integer.bitCount(mascaraHallazgos);
 				case 8 -> ultimoHallazgo;
 				default -> 0;
 			};
@@ -142,8 +143,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 						if (be.progresoPerforacion >= 100) {
 							be.progresoPerforacion = 0;
 							be.modo = Modo.ESCUCHANDO;
-							be.descubrimientos++;
-							be.ultimoHallazgo = 1 + ((be.descubrimientos - 1) % 3);
+							be.anotarHallazgo();
 							level.playSound(null, pos, ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.8f, 1.2f);
 							// La perforación completa expulsa un Fragmento Desconocido (material para recargar/investigar)
 							net.minecraft.world.entity.item.ItemEntity hallazgo = new net.minecraft.world.entity.item.ItemEntity(
@@ -263,7 +263,21 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	public Modo getModo() { return modo; }
 	public int getEnergia() { return energia; }
 	public int getProgresoPerforacion() { return progresoPerforacion; }
-	public int getDescubrimientos() { return descubrimientos; }
+	public int getDescubrimientos() { return Integer.bitCount(mascaraHallazgos); }
+	public int getMascaraHallazgos() { return mascaraHallazgos; }
+
+	/** Anota la siguiente muestra no descubierta (sin repetir). Devuelve el índice 1..N o 0 si ya están todas. */
+	private int anotarHallazgo() {
+		for (int i = 0; i < TOTAL_HALLAZGOS; i++) {
+			if ((mascaraHallazgos & (1 << i)) == 0) {
+				mascaraHallazgos |= 1 << i;
+				ultimoHallazgo = i + 1;
+				return ultimoHallazgo;
+			}
+		}
+		ultimoHallazgo = 0;
+		return 0;
+	}
 	public int getUltimoHallazgo() { return ultimoHallazgo; }
 	public ContainerData getData() { return data; }
 
@@ -283,7 +297,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		tag.putString("Modo", modo.name());
 		tag.putInt("Energia", energia);
 		tag.putInt("Progreso", progresoPerforacion);
-		tag.putInt("Descubrimientos", descubrimientos);
+		tag.putInt("MascaraHallazgos", mascaraHallazgos);
 		tag.putInt("UltimoHallazgo", ultimoHallazgo);
 	}
 
@@ -297,7 +311,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		}
 		this.energia = Math.max(0, Math.min(ENERGIA_MAX, tag.getInt("Energia")));
 		this.progresoPerforacion = Math.max(0, tag.getInt("Progreso"));
-		this.descubrimientos = Math.max(0, tag.getInt("Descubrimientos"));
+		this.mascaraHallazgos = tag.getInt("MascaraHallazgos") & ((1 << TOTAL_HALLAZGOS) - 1);
 		this.ultimoHallazgo = Math.max(0, tag.getInt("UltimoHallazgo"));
 	}
 
