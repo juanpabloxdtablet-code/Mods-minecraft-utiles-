@@ -241,7 +241,7 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 - Mensajes `message.bajolaaguja.nucleo.hallazgo` y `.sin_investigacion` (es/en); suena el pulso propio al descubrir.
 - GameTest `investigaGastaEnergia`: descubre 1,2,3 sin repetir, la cuarta no existe y gasta 60 de energía.
 - Verificación: `./gradlew build --no-configuration-cache` => BUILD SUCCESSFUL; `./gradlew runGametest --no-configuration-cache` => `All 9 required tests passed :)`.
-- Limitación: los botones nuevos no se han visto aún en cliente (el primer botón sí se verificó visualmente antes).
+- **Verificado visualmente en cliente** (Xvfb + capturas): la GUI muestra los dos botones ("Toggle mode" / "Research"); al pulsar Research la energía bajó de 100 a 84 y apareció `Discoveries: 1` + `Last find: Echo under the stone`. Capturas adjuntas al chat como proof (`gui6_mundo.png`, `gui6.png`, `gui7.png`).
 
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
