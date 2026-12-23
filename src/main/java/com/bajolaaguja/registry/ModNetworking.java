@@ -6,7 +6,6 @@ import com.bajolaaguja.network.ToggleNucleoPayload;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
 public class ModNetworking {
@@ -27,13 +26,9 @@ public class ModNetworking {
 					case PERFORANDO -> 0.9f;
 					case AVERIADA -> 0.5f;
 				};
-				level.playSound(null, payload.pos(), SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.7f, pitch);
-				player.displayClientMessage(Component.literal("§6[Núcleo de la Aguja] §7Modo cambiado a: §f" + switch (nuevo) {
-					case APAGADA -> "Apagada";
-					case ESCUCHANDO -> "Escuchando";
-					case PERFORANDO -> "Perforando";
-					case AVERIADA -> "Averiada";
-				}), false);
+				level.playSound(null, payload.pos(), com.bajolaaguja.registry.ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.6f, pitch);
+				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.cambio",
+					Component.translatable("mode.bajolaaguja." + nuevo.clave())), false);
 			});
 		});
 		BajoLaAguja.LOGGER.info("[Bajo la Aguja] Registrando red.");

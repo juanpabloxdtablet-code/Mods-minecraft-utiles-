@@ -71,13 +71,14 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 		int x = (this.width - this.imageWidth) / 2;
 		int y = (this.height - this.imageHeight) / 2;
 
-		String modo = switch (menu.getModo()) {
-			case 0 -> "APAGADA";
-			case 1 -> "ESCUCHANDO";
-			case 2 -> "PERFORANDO";
-			case 3 -> "AVERIADA";
-			default -> "DESCONOCIDO";
+		String claveModo = switch (menu.getModo()) {
+			case 0 -> "apagada";
+			case 1 -> "escuchando";
+			case 2 -> "perforando";
+			case 3 -> "averiada";
+			default -> "apagada";
 		};
+		String modo = Component.translatable("mode.bajolaaguja." + claveModo).getString().toUpperCase();
 		int colorModo = switch (menu.getModo()) {
 			case 1 -> 0xFF7FD7FF;
 			case 2 -> 0xFFFFB34D;
@@ -86,10 +87,10 @@ public class NucleoAgujaScreen extends AbstractContainerScreen<NucleoAgujaMenu> 
 		};
 
 		g.drawString(this.font, this.title, x + 12, y + 10, 0xFFE6C88A, false);
-		g.drawString(this.font, "Modo: " + modo, x + 12, y + 28, colorModo, false);
-		g.drawString(this.font, "Energía: " + menu.getEnergia() + "/100", x + 12, y + 38, 0xFFDDD2C0, false);
-		g.drawString(this.font, "Progreso de perforación: " + menu.getProgreso() + "%", x + 12, y + 68, 0xFFDDD2C0, false);
-		g.drawString(this.font, "Shift+clic: cambio rápido", x + 12, y + 128, 0xFF9A8A78, false);
+		g.drawString(this.font, Component.translatable("screen.bajolaaguja.modo").getString() + ": " + modo, x + 12, y + 28, colorModo, false);
+		g.drawString(this.font, Component.translatable("screen.bajolaaguja.energia").getString() + ": " + menu.getEnergia() + "/100", x + 12, y + 38, 0xFFDDD2C0, false);
+		g.drawString(this.font, Component.translatable("screen.bajolaaguja.progreso").getString() + ": " + menu.getProgreso() + "%", x + 12, y + 68, 0xFFDDD2C0, false);
+		g.drawString(this.font, Component.translatable("screen.bajolaaguja.ayuda").getString(), x + 12, y + 128, 0xFF9A8A78, false);
 	}
 
 	@Override

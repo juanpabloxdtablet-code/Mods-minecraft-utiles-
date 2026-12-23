@@ -84,12 +84,22 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 6. **Fase 6 — Pruebas**: servidor dedicado, rendimiento, balanceo.
 
 ## Siguiente paso exacto (para continuar)
-**Fase 2 — completar máquina básica jugable (continuación):**
-1. Añadir sonidos propios (assets/sounds + sounds.json) y lang de mensajes (reemplazar literales hardcodeados por translatables).
-2. Añadir bloque/entidad "Cabeza de Perforación" real (block entity separado) y estructura multibloque mínima (núcleo + columna) para que la aguja sea una pieza construible.
-3. Mejorar renderer (modelo propio JSON/BER más detallado) y partículas más ricas; preparar integración GeckoLib (cuando haya modelo/animación).
-4. Receta/avance para "activar la máquina por primera vez" (trigger de estado).
-5. Prueba manual en cliente (GUI + botón + movimiento) y smoke test servidor.
+**Fase 2 — cierre / verificación en cliente:**
+1. Probar en cliente real (GUI clic normal, botón, shift-clic, cabeza de perforación debajo / avería, descenso del BER, sonidos). Entorno headless: pendiente de prueba visual/manual.
+2. Añadir avance "despierta la máquina" (cuando pasa a ESCUCHANDO/PERFORANDO) y guía rápida en juego (libro/diálogo de pistas).
+3. Mejorar renderer con modelo propio (no bloques vanilla) y preparar GeckoLib/animaciones en Fase 5.
+4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
+5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
+
+## Actualización (Fase 2d — sonidos propios, mensajes translatables, cabeza de perforación)
+- Añadidos 4 sonidos .ogg originales generados con síntesis (ffmpeg/libvorbis): `activar`, `pulso`, `perforar`, `averia` + `sounds.json` (subtítulos es/en) y `ModSounds` registrado.
+- Todos los sonidos de la máquina usan ahora eventos propios; mensajes de estado/cambio de modo y GUI usan claves `message.bajolaaguja.*` / `mode.bajolaaguja.*` / `screen.bajolaaguja.*` (es_es/en_us).
+- Añadido bloque construible `cabeza_perforacion` (textura 16x16 propia, modelo/blockstate, loot table, receta, pestaña creativa, lang es/en).
+- Multibloque mínimo: `NucleoAgujaBlockEntity.alternarModo()` solo permite `PERFORANDO` si hay `CABEZA_PERFORACION` inmediatamente debajo; si se retira durante la perforación, pasa a `AVERIADA` con sonido propio.
+- Error encontrado y corregido: al reescribir `NucleoAgujaBlockEntity.java` se dejó el archivo vacío / con duplicados; se restauró desde `git show HEAD:...` y se reaplicaron cambios de forma incremental, verificando con `compileJava`.
+- Verificación build: `./gradlew build --console=plain` (JDK 25) => **BUILD SUCCESSFUL**.
+- Verificación servidor: `runServer` cargó mod, registró `sonidos` y llegó a `Done (3.041s)! For help, type "help"` (ver logs de esta iteración).
+- Limitaciones: no probado en cliente real (GUI/sonido/BER). Renderer sigue usando bloques vanilla como placeholder. No hay avance de activación ni red de energía real ni brazos/engranajes todavía.
 
 ## Actualización (Fase 2c — botón GUI + paquete red + renderer aguja)
 - Añadido payload C2S `ToggleNucleoPayload` (Fabric networking) y `ModNetworking` para alternar modo desde GUI con validación de distancia/carga.

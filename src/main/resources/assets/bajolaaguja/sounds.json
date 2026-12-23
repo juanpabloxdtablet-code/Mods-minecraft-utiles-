@@ -1,0 +1,18 @@
+{
+  "nucleo_activar": {
+    "subtitle": "subtitles.bajolaaguja.nucleo_activar",
+    "sounds": [ "bajolaaguja:activar" ]
+  },
+  "nucleo_pulso": {
+    "subtitle": "subtitles.bajolaaguja.nucleo_pulso",
+    "sounds": [ "bajolaaguja:pulso" ]
+  },
+  "nucleo_perforar": {
+    "subtitle": "subtitles.bajolaaguja.nucleo_perforar",
+    "sounds": [ "bajolaaguja:perforar" ]
+  },
+  "nucleo_averia": {
+    "subtitle": "subtitles.bajolaaguja.nucleo_averia",
+    "sounds": [ "bajolaaguja:averia" ]
+  }
+}

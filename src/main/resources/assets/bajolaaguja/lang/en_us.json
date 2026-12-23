@@ -18,5 +18,11 @@
   "screen.bajolaaguja.energia": "Energy",
   "screen.bajolaaguja.progreso": "Drilling progress",
   "screen.bajolaaguja.ayuda": "Shift+click the block: change mode",
-  "screen.bajolaaguja.alternar": "Toggle mode"
+  "screen.bajolaaguja.alternar": "Toggle mode",
+  "subtitles.bajolaaguja.nucleo_activar": "Core hums",
+  "subtitles.bajolaaguja.nucleo_pulso": "Scan pulse",
+  "subtitles.bajolaaguja.nucleo_perforar": "Needle drills",
+  "subtitles.bajolaaguja.nucleo_averia": "Core malfunctions",
+  "block.bajolaaguja.cabeza_perforacion": "Drill Head",
+  "item.bajolaaguja.cabeza_perforacion": "Drill Head"
 }

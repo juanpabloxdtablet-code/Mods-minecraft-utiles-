@@ -21,6 +21,8 @@ public class ModItems {
 		new BlockItem(ModBlocks.NUCLEO_AGUJA, new Item.Properties()));
 	public static final Item BLOQUE_MAQUINA = register("bloque_maquina",
 		new BlockItem(ModBlocks.BLOQUE_MAQUINA, new Item.Properties()));
+	public static final Item CABEZA_PERFORACION = register("cabeza_perforacion",
+		new BlockItem(ModBlocks.CABEZA_PERFORACION, new Item.Properties()));
 
 	public static final Item FRAGMENTO_DESCONOCIDO = register("fragmento_desconocido",
 		new Item(new Item.Properties().stacksTo(64)));
@@ -36,6 +38,7 @@ public class ModItems {
 			.displayItems((params, output) -> {
 				output.accept(NUCLEO_AGUJA);
 				output.accept(BLOQUE_MAQUINA);
+				output.accept(CABEZA_PERFORACION);
 				output.accept(FRAGMENTO_DESCONOCIDO);
 			})
 			.build();

@@ -2,6 +2,15 @@ package com.bajolaaguja.block.entity;
 
 import com.bajolaaguja.menu.NucleoAgujaMenu;
 import com.bajolaaguja.registry.ModBlockEntities;
+import com.bajolaaguja.registry.ModSounds;
+import com.bajolaaguja.menu.NucleoAgujaMenu;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import org.jetbrains.annotations.Nullable;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -82,6 +91,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		}
 	};
 
+
 	public NucleoAgujaBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntities.NUCLEO_AGUJA, pos, state);
 	}
@@ -105,12 +115,19 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 						dirty = true;
 					} else {
 						be.modo = Modo.AVERIADA;
-						level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.6f, 0.6f);
+						level.playSound(null, pos, ModSounds.NUCLEO_AVERIA, SoundSource.BLOCKS, 0.7f, 0.8f);
 						dirty = true;
 					}
 				}
 			}
 			case PERFORANDO -> {
+				if (!level.getBlockState(pos.below()).is(com.bajolaaguja.registry.ModBlocks.CABEZA_PERFORACION)) {
+					be.modo = Modo.AVERIADA;
+					be.progresoPerforacion = 0;
+					level.playSound(null, pos, ModSounds.NUCLEO_AVERIA, SoundSource.BLOCKS, 0.7f, 0.6f);
+					dirty = true;
+					break;
+				}
 				if (level.getGameTime() % 20 == 0) {
 					if (be.energia >= COSTE_PERFORACION) {
 						be.energia -= COSTE_PERFORACION;
@@ -119,13 +136,13 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 						if (be.progresoPerforacion >= 100) {
 							be.progresoPerforacion = 0;
 							be.modo = Modo.ESCUCHANDO;
-							level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0f, 0.8f);
+							level.playSound(null, pos, ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.8f, 1.2f);
 						}
 						dirty = true;
 					} else {
 						be.modo = Modo.AVERIADA;
 						be.progresoPerforacion = 0;
-						level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.6f, 0.5f);
+						level.playSound(null, pos, ModSounds.NUCLEO_AVERIA, SoundSource.BLOCKS, 0.7f, 0.6f);
 						dirty = true;
 					}
 				}
@@ -145,7 +162,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		double z = pos.getZ() + 0.5;
 		level.sendParticles(ParticleTypes.SONIC_BOOM, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
 		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 6, 0.25, 0.1, 0.25, 0.02);
-		level.playSound(null, pos, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.25f, 1.4f);
+		level.playSound(null, pos, ModSounds.NUCLEO_PULSO, SoundSource.BLOCKS, 0.35f, 1.1f);
 	}
 
 	private static void emitirPerforacion(ServerLevel level, BlockPos pos, RandomSource random) {
@@ -154,11 +171,19 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		double z = pos.getZ() + 0.5;
 		level.sendParticles(ParticleTypes.SMOKE, x, y, z, 8, 0.2, 0.1, 0.2, 0.01);
 		level.sendParticles(ParticleTypes.CRIT, x, y - 0.2, z, 4, 0.15, 0.1, 0.15, 0.02);
-		level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.35f, 0.6f + random.nextFloat() * 0.2f);
+		level.playSound(null, pos, ModSounds.NUCLEO_PERFORAR, SoundSource.BLOCKS, 0.35f, 0.8f + random.nextFloat() * 0.2f);
 	}
 
 	public Modo alternarModo() {
-		this.modo = this.modo.siguiente();
+		Modo siguiente = this.modo.siguiente();
+		// Requiere cabeza de perforación debajo para entrar en modo PERFORANDO (multibloque mínimo)
+		if (siguiente == Modo.PERFORANDO && !tieneCabezaDebajo()) {
+			this.modo = Modo.APAGADA;
+			this.progresoPerforacion = 0;
+			setChanged();
+			return this.modo;
+		}
+		this.modo = siguiente;
 		if (this.modo == Modo.APAGADA) {
 			this.progresoPerforacion = 0;
 		}
@@ -166,22 +191,31 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		return this.modo;
 	}
 
+	private boolean tieneCabezaDebajo() {
+		if (this.level == null) return false;
+		return this.level.getBlockState(this.worldPosition.below()).is(com.bajolaaguja.registry.ModBlocks.CABEZA_PERFORACION);
+	}
+
 	public Component resumenEstado() {
-		String nombreModo = switch (this.modo) {
-			case APAGADA -> "Apagada";
-			case ESCUCHANDO -> "Escuchando";
-			case PERFORANDO -> "Perforando";
-			case AVERIADA -> "Averiada";
-		};
-		return Component.literal("§6[Núcleo de la Aguja] §7Modo: §f" + nombreModo
-			+ " §7| Energía: §e" + energia + "§7/§e" + ENERGIA_MAX
-			+ " §7| Progreso: §b" + progresoPerforacion + "%");
+		return Component.translatable("message.bajolaaguja.nucleo.estado",
+			Component.translatable("mode.bajolaaguja." + this.modo.clave()),
+			energia, ENERGIA_MAX, progresoPerforacion);
 	}
 
 	public Modo getModo() { return modo; }
 	public int getEnergia() { return energia; }
 	public int getProgresoPerforacion() { return progresoPerforacion; }
 	public ContainerData getData() { return data; }
+
+	@Override
+	public Component getDisplayName() {
+		return Component.translatable("block.bajolaaguja.nucleo_aguja");
+	}
+
+	@Override
+	public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+		return new NucleoAgujaMenu(containerId, inventory, this.data, ContainerLevelAccess.create(level, worldPosition), this.worldPosition);
+	}
 
 	@Override
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
@@ -203,13 +237,4 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		this.progresoPerforacion = Math.max(0, tag.getInt("Progreso"));
 	}
 
-	@Override
-	public Component getDisplayName() {
-		return Component.translatable("block.bajolaaguja.nucleo_aguja");
-	}
-
-	@Override
-	public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-		return new NucleoAgujaMenu(containerId, inventory, this.data, ContainerLevelAccess.create(level, worldPosition), this.worldPosition);
-	}
 }

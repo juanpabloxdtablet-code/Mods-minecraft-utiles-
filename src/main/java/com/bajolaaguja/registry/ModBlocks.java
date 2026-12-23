@@ -24,6 +24,13 @@ public class ModBlocks {
 			.sound(SoundType.METAL)
 			.requiresCorrectToolForDrops()));
 
+	public static final Block CABEZA_PERFORACION = register("cabeza_perforacion",
+		new Block(BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_ORANGE)
+			.strength(3.0f, 10.0f)
+			.sound(SoundType.LANTERN)
+			.requiresCorrectToolForDrops()));
+
 	private static Block register(String name, Block block) {
 		return Registry.register(BuiltInRegistries.BLOCK, BajoLaAguja.id(name), block);
 	}

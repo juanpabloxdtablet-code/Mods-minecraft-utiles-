@@ -6,7 +6,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -59,8 +58,9 @@ public class NucleoAgujaBlock extends BaseEntityBlock {
 					case PERFORANDO -> 0.9f;
 					case AVERIADA -> 0.5f;
 				};
-				level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.7f, pitch);
-				player.displayClientMessage(Component.literal("§6[Núcleo de la Aguja] §7Modo cambiado a: §f" + nombreModo(nuevo)), false);
+				level.playSound(null, pos, com.bajolaaguja.registry.ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.6f, pitch);
+				player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.cambio",
+					Component.translatable("mode.bajolaaguja." + nuevo.clave())), false);
 				player.displayClientMessage(nucleo.resumenEstado(), false);
 				return InteractionResult.CONSUME;
 			}

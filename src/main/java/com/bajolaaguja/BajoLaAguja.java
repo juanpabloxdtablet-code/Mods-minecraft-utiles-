@@ -5,6 +5,7 @@ import com.bajolaaguja.registry.ModBlocks;
 import com.bajolaaguja.registry.ModItems;
 import com.bajolaaguja.registry.ModMenuTypes;
 import com.bajolaaguja.registry.ModNetworking;
+import com.bajolaaguja.registry.ModSounds;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -20,6 +21,7 @@ public class BajoLaAguja implements ModInitializer {
 		ModBlockEntities.register();
 		ModMenuTypes.register();
 		ModNetworking.register();
+		ModSounds.register();
 		ModItems.register();
 		LOGGER.info("[Bajo la Aguja] Máquina despierta. La aguja espera.");
 	}

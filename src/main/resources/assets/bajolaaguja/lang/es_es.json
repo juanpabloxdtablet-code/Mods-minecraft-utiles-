@@ -18,5 +18,11 @@
   "screen.bajolaaguja.energia": "Energía",
   "screen.bajolaaguja.progreso": "Progreso de perforación",
   "screen.bajolaaguja.ayuda": "Shift+clic en el bloque: cambiar modo",
-  "screen.bajolaaguja.alternar": "Alternar modo"
+  "screen.bajolaaguja.alternar": "Alternar modo",
+  "subtitles.bajolaaguja.nucleo_activar": "El núcleo vibra",
+  "subtitles.bajolaaguja.nucleo_pulso": "Pulso de escaneo",
+  "subtitles.bajolaaguja.nucleo_perforar": "La aguja perfora",
+  "subtitles.bajolaaguja.nucleo_averia": "El núcleo falla",
+  "block.bajolaaguja.cabeza_perforacion": "Cabeza de Perforación",
+  "item.bajolaaguja.cabeza_perforacion": "Cabeza de Perforación"
 }
