@@ -207,3 +207,41 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
   - `[Bajo la Aguja] Máquina despierta. La aguja espera.`
   - `Done (3.782s)! For help, type "help"`
 - Limitaciones honestas: NO probado en cliente GUI (entorno headless). No hay GUI real, no hay multibloque/aguja visible animada, no hay paquetes de sync, no hay sonidos propios. La interacción de clic derecho/partículas requiere prueba manual en juego.
+
+## HANDOFF DETALLADO (para continuar sin preguntar)
+
+Estado real: la máquina básica funciona y está probada en servidor (`./gradlew runGametest`, 8 pruebas). El mod NO está terminado: faltan las fases 3 (completa), 4, 5 y 6.
+
+### Cómo trabajar aquí
+- Compilar: `export JAVA_HOME=/tmp/opencode/jdk-25.0.5.1+2 && export PATH=$JAVA_HOME/bin:$PATH && ./gradlew build --console=plain`
+- Probar lógica: `./gradlew runGametest --console=plain` (necesita `build/gametest/eula.txt` con `eula=true`; el runDir se crea solo). Reporte: `build/junit.xml`.
+- Cliente headless (para comprobar que arranca, no para ver): `Xvfb :99 -screen 0 1280x720x24 &` y `DISPLAY=:99 ./gradlew runClient`. Sin OpenAL no hay audio.
+- Tras cada avance: `./gradlew build` + `runGametest`, actualizar este archivo y commit/push.
+
+### Fase 2 (cerrar)
+1. Renderer propio: `src/client/java/com/bajolaaguja/client/render/NucleoAgujaRenderer.java` usa bloques vanilla. Sustituir por modelo JSON propio + `BlockEntityRenderer` con vértices, o integrar GeckoLib (`modImplementation geckolib` para Fabric 1.21.1) cuando exista modelo.
+2. Brasos/engranajes: nuevos bloques `brazo_aguja`, `engranaje_aguja` en `ModBlocks`/`ModItems` + blockstates/models/texturas + etapa 3 en `NucleoAgujaBlockEntity.etapa()`.
+3. Prueba manual en cliente (pendiente, requiere GUI): abrir GUI con clic derecho, pulsar botón, ver descenso de aguja, oír sonidos.
+
+### Fase 3 (investigación/progresión)
+- Sustituir el ciclo de `ultimoHallazgo` (en `NucleoAgujaBlockEntity`) por muestras reales: `enum Muestra` o registro datapack con id, texto, requisitos.
+- Archivo persistente: guardar la lista de muestras descubiertas en NBT (por ejemplo `ListTag`).
+- GUI con pestañas (Mapa / Muestras / Archivo / Árbol) en `NucleoAgujaScreen`; ampliar `NucleoAgujaMenu` + `ContainerData` o usar un payload S2C con los datos del archivo.
+- Árbol de investigación: nodos con coste en muestras que desbloquean recetas. Desbloqueo de recetas en 1.21: dar una receta "escondida" al jugador (`player.awardRecipesByKey(...)` / `ServerRecipeBook.addRecipes`) o usar avances de receta como requisito.
+- Nuevas recetas desbloqueables en `src/main/resources/data/bajolaaguja/recipe/`.
+- Aceptación: un GameTest que simule perforar N veces y compruebe que el archivo crece, persiste y desbloquea algo.
+
+### Fase 4 (mundo)
+- Bioma propio + estructura: `data/bajolaaguja/worldgen/biome/*.json`, `worldgen/structure/*.json`, estructura NBT (`structure/*.nbt`), `data/minecraft/tags/worldgen/biome/has_structure/...`.
+- Transformación por fases: efectos client-side (niebla/cielo/color) en `BajoLaAgujaClient` según progreso global (guardar progreso en un `SavedData` del servidor y sincronizarlo).
+- Criaturas: `EntityType`, `Mob` con IA propia, modelo/renderer, loot, huevo de spawn. Jefes: entidad jefe con fases y barra de jefe (`ServerBossEvent`).
+- Aceptación: GameTest de spawn/IA básica y `runServer` sin errores de carga de worldgen.
+
+### Fase 5 (arte/sonido/final)
+- Modelos/animaciones GeckoLib, partículas propias, efectos de pantalla, sonidos envolventes, final memorable (avance + secuencia).
+- Opciones de reducción de efectos: pantalla de configuración propia o `config/bajolaaguja.json` leído en cliente.
+
+### Fase 6 (pruebas/rendimiento)
+- Ejecutar `runServer` y `runClient` repetidamente, revisar logs (`Missing sound`, `Exception`).
+- Revisar que los tickers no hagan trabajo costoso por tick (el ticker del núcleo usa `getGameTime() % 20/40`, bien).
+- Balance: energía/costes/velocidad de perforación en `NucleoAgujaBlockEntity` (constantes `ENERGIA_MAX`, `COSTE_ESCUCHA`, `COSTE_PERFORACION`, recarga +1/+2, progreso +1/+2).
