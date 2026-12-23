@@ -41,5 +41,7 @@
   "hallazgo.bajolaaguja.2": "A vein that breathes",
   "hallazgo.bajolaaguja.3": "Something that looks back",
   "guia.bajolaaguja.pagina6": "Every completed drilling leaves a Fragment and records a find in the Core's archive.\n\nThe archive shows you what you keep running into.",
-  "message.bajolaaguja.nucleo.reparada": "§6[Needle Core] §7The machine breathes again: §arepaired"
+  "message.bajolaaguja.nucleo.reparada": "§6[Needle Core] §7The machine breathes again: §arepaired",
+  "block.bajolaaguja.brazo_aguja": "Needle Arm",
+  "item.bajolaaguja.brazo_aguja": "Needle Arm"
 }

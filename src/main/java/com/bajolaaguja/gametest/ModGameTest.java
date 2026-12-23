@@ -157,6 +157,8 @@ public class ModGameTest implements FabricGameTest {
 		ctx.setBlock(pos.below().north(), ModBlocks.BLOQUE_MAQUINA.defaultBlockState());
 		ctx.setBlock(pos.below().south(), ModBlocks.BLOQUE_MAQUINA.defaultBlockState());
 		ctx.assertTrue(nucleo.etapa() == 2, "Con 2 Bloques de Máquina junto a la cabeza la etapa debe ser 2");
+		ctx.setBlock(pos.north(), ModBlocks.BRAZO_AGUJA.defaultBlockState());
+		ctx.assertTrue(nucleo.etapa() == 3, "Con un Brazo de la Aguja junto al núcleo la etapa debe ser 3");
 		ctx.succeed();
 	}
 

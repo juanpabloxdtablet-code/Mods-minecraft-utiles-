@@ -41,5 +41,7 @@
   "hallazgo.bajolaaguja.2": "Veta que respira",
   "hallazgo.bajolaaguja.3": "Algo que devuelve la mirada",
   "guia.bajolaaguja.pagina6": "Cada perforación completa deja un Fragmento y anota un hallazgo en el archivo del Núcleo.\n\nEl archivo te muestra con qué te vas topando.",
-  "message.bajolaaguja.nucleo.reparada": "§6[Núcleo de la Aguja] §7La máquina vuelve a respirar: §areparada"
+  "message.bajolaaguja.nucleo.reparada": "§6[Núcleo de la Aguja] §7La máquina vuelve a respirar: §areparada",
+  "block.bajolaaguja.brazo_aguja": "Brazo de la Aguja",
+  "item.bajolaaguja.brazo_aguja": "Brazo de la Aguja"
 }

@@ -24,6 +24,13 @@ public class ModBlocks {
 			.sound(SoundType.METAL)
 			.requiresCorrectToolForDrops()));
 
+	public static final Block BRAZO_AGUJA = register("brazo_aguja",
+		new Block(BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_ORANGE)
+			.strength(3.0f, 10.0f)
+			.sound(SoundType.METAL)
+			.requiresCorrectToolForDrops()));
+
 	public static final Block CABEZA_PERFORACION = register("cabeza_perforacion",
 		new Block(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.COLOR_ORANGE)

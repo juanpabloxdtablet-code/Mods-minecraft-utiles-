@@ -208,6 +208,14 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
   - `Done (3.782s)! For help, type "help"`
 - Limitaciones honestas: NO probado en cliente GUI (entorno headless). No hay GUI real, no hay multibloque/aguja visible animada, no hay paquetes de sync, no hay sonidos propios. La interacción de clic derecho/partículas requiere prueba manual en juego.
 
+## Actualización (Fase 2j — Brazo de la Aguja y etapa 3)
+- Nuevo bloque/item `brazo_aguja` ("Brazo de la Aguja"): textura 16x16 propia, blockstate/modelo, loot table, receta (2 por crafteo) y pestaña creativa.
+- `etapa()` amplía a 3: etapa 2 + al menos un Brazo de la Aguja junto al núcleo. Bonificaciones por etapa: recarga `max(1, etapa)` y progreso `max(1, etapa)` por tick de trabajo.
+- GUI muestra `Etapa: X/3`.
+- GameTest `etapaDelMultibloque` amplía a 0 → 1 → 2 → 3.
+- Verificación: `./gradlew build` => **BUILD SUCCESSFUL**; `./gradlew runGametest` => `All 8 required tests passed :)`.
+- Limitación: el brazo es un bloque cúbico placeholder (sin modelo de brazo real); la etapa 3 solo se ha verificado en servidor.
+
 ## HANDOFF DETALLADO (para continuar sin preguntar)
 
 Estado real: la máquina básica funciona y está probada en servidor (`./gradlew runGametest`, 8 pruebas). El mod NO está terminado: faltan las fases 3 (completa), 4, 5 y 6.

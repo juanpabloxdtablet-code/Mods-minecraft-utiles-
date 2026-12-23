@@ -108,7 +108,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 
 		// Recarga pasiva lenta (simula "energía ambiental" por ahora; Fase 2+ tendrá generación real)
 		if (be.energia < ENERGIA_MAX && level.getGameTime() % 20 == 0) {
-			be.energia = Math.min(ENERGIA_MAX, be.energia + (be.etapa() >= 2 ? 2 : 1));
+			be.energia = Math.min(ENERGIA_MAX, be.energia + Math.max(1, be.etapa()));
 			dirty = true;
 		}
 
@@ -137,7 +137,7 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				if (level.getGameTime() % 20 == 0) {
 					if (be.energia >= COSTE_PERFORACION) {
 						be.energia -= COSTE_PERFORACION;
-						be.progresoPerforacion += be.etapa() >= 2 ? 2 : 1;
+						be.progresoPerforacion += Math.max(1, be.etapa());
 						emitirPerforacion((ServerLevel) level, pos, level.random);
 						if (be.progresoPerforacion >= 100) {
 							be.progresoPerforacion = 0;
@@ -212,7 +212,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 
 	/**
 	 * Etapa de construcción del multibloque:
-	 * 0 = sin Cabeza de Perforación, 1 = cabeza colocada, 2 = cabeza + al menos 2 Bloque de Máquina alrededor.
+	 * 0 = sin Cabeza de Perforación, 1 = cabeza colocada, 2 = cabeza + al menos 2 Bloque de Máquina alrededor,
+	 * 3 = etapa 2 + al menos un Brazo de la Aguja junto al núcleo.
 	 */
 	public int etapa() {
 		if (this.level == null) return 0;
@@ -224,7 +225,13 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				revestimientos++;
 			}
 		}
-		return revestimientos >= 2 ? 2 : 1;
+		if (revestimientos < 2) return 1;
+		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+			if (this.level.getBlockState(this.worldPosition.relative(d)).is(com.bajolaaguja.registry.ModBlocks.BRAZO_AGUJA)) {
+				return 3;
+			}
+		}
+		return 2;
 	}
 
 	/** Añade energía hasta el máximo. Devuelve cuánta se ha ganado realmente. */
