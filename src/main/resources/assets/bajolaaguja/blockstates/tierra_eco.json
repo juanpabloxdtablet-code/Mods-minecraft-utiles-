@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "bajolaaguja:tierra_eco"
+      "model": "bajolaaguja:block/tierra_eco"
     }
   }
 }

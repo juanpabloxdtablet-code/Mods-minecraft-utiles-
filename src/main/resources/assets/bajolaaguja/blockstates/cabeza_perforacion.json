@@ -1,1 +1,7 @@
-{ "variants": { "": { "model": "bajolaaguja:block/cabeza_perforacion" } } }
+{
+  "variants": {
+    "": {
+      "model": "bajolaaguja:block/cabeza_perforacion"
+    }
+  }
+}

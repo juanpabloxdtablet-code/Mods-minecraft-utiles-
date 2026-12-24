@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "bajolaaguja:block/bloque_maquina" }
+    "": {
+      "model": "bajolaaguja:block/bloque_maquina"
+    }
   }
 }

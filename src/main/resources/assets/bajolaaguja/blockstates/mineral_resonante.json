@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "bajolaaguja:mineral_resonante"
+      "model": "bajolaaguja:block/mineral_resonante"
     }
   }
 }

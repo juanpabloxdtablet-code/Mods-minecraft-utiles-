@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "bajolaaguja:roca_vigia"
+      "model": "bajolaaguja:block/roca_vigia"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "bajolaaguja:piedra_fisura"
+      "model": "bajolaaguja:block/piedra_fisura"
     }
   }
 }

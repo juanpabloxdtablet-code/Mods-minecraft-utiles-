@@ -1,1 +1,7 @@
-{ "variants": { "": { "model": "bajolaaguja:block/brazo_aguja" } } }
+{
+  "variants": {
+    "": {
+      "model": "bajolaaguja:block/brazo_aguja"
+    }
+  }
+}
