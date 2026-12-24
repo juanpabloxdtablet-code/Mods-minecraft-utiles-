@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "CBC"
+  ],
+  "key": {
+    "E": {
+      "item": "bajolaaguja:esencia_resonante"
+    },
+    "C": {
+      "item": "bajolaaguja:cristal_aguja"
+    },
+    "B": {
+      "item": "bajolaaguja:bloque_maquina"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:brazero_eco",
+    "count": 2
+  }
+}

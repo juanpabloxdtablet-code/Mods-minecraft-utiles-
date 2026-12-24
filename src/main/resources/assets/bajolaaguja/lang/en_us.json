@@ -56,5 +56,19 @@
   "advancement.bajolaaguja.archivo.title": "The complete archive",
   "advancement.bajolaaguja.archivo.description": "Gather all three samples: the machine knows something is down there.",
   "entity.bajolaaguja.vigia_aguja": "Needle Watcher",
-  "item.bajolaaguja.vigia_aguja_spawn_egg": "Spawn Needle Watcher"
+  "item.bajolaaguja.vigia_aguja_spawn_egg": "Spawn Needle Watcher",
+  "block.bajolaaguja.mineral_resonante": "Resonant Ore",
+  "block.bajolaaguja.piedra_fisura": "Rift Stone",
+  "block.bajolaaguja.tierra_eco": "Echo Soil",
+  "block.bajolaaguja.cristal_aguja": "Needle Crystal",
+  "block.bajolaaguja.brazero_eco": "Echo Brazier",
+  "block.bajolaaguja.roca_vigia": "Watcher Stone",
+  "block.bajolaaguja.engranaje_aguja": "Needle Gear",
+  "item.bajolaaguja.esencia_resonante": "Resonant Essence",
+  "item.bajolaaguja.polvo_de_aguja": "Needle Dust",
+  "item.bajolaaguja.nucleo_vigia": "Watcher Core",
+  "biome.bajolaaguja.fisura_resonante": "Resonant Rift",
+  "biome.bajolaaguja.erosion_abisal": "Abyssal Erosion",
+  "entity.bajolaaguja.ecoide": "Echoling",
+  "item.bajolaaguja.ecoide_spawn_egg": "Spawn Echoling"
 }

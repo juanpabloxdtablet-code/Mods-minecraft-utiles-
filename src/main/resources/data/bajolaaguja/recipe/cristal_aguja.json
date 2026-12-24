@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "EPE",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "bajolaaguja:esencia_resonante"
+    },
+    "P": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:cristal_aguja",
+    "count": 2
+  }
+}

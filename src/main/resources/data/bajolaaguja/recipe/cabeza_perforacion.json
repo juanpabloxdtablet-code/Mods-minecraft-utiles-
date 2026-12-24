@@ -7,9 +7,18 @@
     " S "
   ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "C": { "item": "minecraft:copper_ingot" },
-    "S": { "item": "minecraft:iron_pickaxe" }
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "minecraft:iron_pickaxe"
+    }
   },
-  "result": { "id": "bajolaaguja:cabeza_perforacion", "count": 1 }
+  "result": {
+    "id": "bajolaaguja:cabeza_perforacion",
+    "count": 1
+  }
 }

@@ -6,7 +6,9 @@
     "II"
   ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" }
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "result": {
     "id": "bajolaaguja:bloque_maquina",

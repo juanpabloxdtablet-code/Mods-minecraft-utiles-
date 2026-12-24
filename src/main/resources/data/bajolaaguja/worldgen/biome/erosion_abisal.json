@@ -1,0 +1,69 @@
+{
+  "temperature": 0.85,
+  "downfall": 0.75,
+  "has_precipitation": false,
+  "effects": {
+    "sky_color": 5845084,
+    "fog_color": 3874370,
+    "water_color": 4007248,
+    "water_fog_color": 2495539,
+    "grass_color": 6439531,
+    "foliage_color": 5125209,
+    "grass_color_modifier": "none"
+  },
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "bajolaaguja:mineral_resonante",
+      "bajolaaguja:cristales_fisura",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_copper",
+      "minecraft:ore_redstone"
+    ],
+    [
+      "bajolaaguja:cristales_superficie"
+    ],
+    [],
+    [],
+    []
+  ],
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [],
+    "monster": [
+      {
+        "type": "bajolaaguja:ecoide",
+        "weight": 5,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:phantom",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  }
+}

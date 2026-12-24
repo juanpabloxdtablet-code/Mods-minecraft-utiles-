@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,8 +35,18 @@ public class ModItems {
 	public static final Item VIGIA_AGUJA_SPAWN_EGG = register("vigia_aguja_spawn_egg",
 		new net.minecraft.world.item.SpawnEggItem(ModEntities.VIGIA_AGUJA, 0x5a3a1e, 0x7fd7ff, new Item.Properties()));
 
+	public static final Item ECOIDE_SPAWN_EGG = register("ecoide_spawn_egg",
+		new SpawnEggItem(ModEntities.ECOIDE, 0x346a78, 0x96f2ff, new Item.Properties()));
+
 	public static final Item FRAGMENTO_DESCONOCIDO = register("fragmento_desconocido",
 		new Item(new Item.Properties().stacksTo(64)));
+
+	public static final Item ESENCIA_RESONANTE = register("esencia_resonante",
+		new Item(new Item.Properties().stacksTo(64)));
+	public static final Item POLVO_DE_AGUJA = register("polvo_de_aguja",
+		new Item(new Item.Properties().stacksTo(64)));
+	public static final Item NUCLEO_VIGIA = register("nucleo_vigia",
+		new Item(new Item.Properties().stacksTo(16)));
 
 	public static final Item GUIA_AGUJA = register("guia_aguja",
 		new Item(new Item.Properties().stacksTo(1)
@@ -57,6 +68,22 @@ public class ModItems {
 		return Registry.register(BuiltInRegistries.ITEM, BajoLaAguja.id(name), item);
 	}
 
+	public static final Item MINERAL_RESONANTE = register("mineral_resonante",
+		new BlockItem(ModBlocks.MINERAL_RESONANTE, new Item.Properties()));
+	public static final Item PIEDRA_FISURA = register("piedra_fisura",
+		new BlockItem(ModBlocks.PIEDRA_FISURA, new Item.Properties()));
+	public static final Item TIERRA_ECO = register("tierra_eco",
+		new BlockItem(ModBlocks.TIERRA_ECO, new Item.Properties()));
+	public static final Item CRISTAL_AGUJA = register("cristal_aguja",
+		new BlockItem(ModBlocks.CRISTAL_AGUJA, new Item.Properties()));
+	public static final Item BRAZERO_ECO = register("brazero_eco",
+		new BlockItem(ModBlocks.BRAZERO_ECO, new Item.Properties()));
+	public static final Item ROCA_VIGIA = register("roca_vigia",
+		new BlockItem(ModBlocks.ROCA_VIGIA, new Item.Properties()));
+	public static final Item ENGRANAJE_AGUJA = register("engranaje_aguja",
+		new BlockItem(ModBlocks.ENGRANAJE_AGUJA, new Item.Properties()));
+
+
 	public static void register() {
 		CreativeModeTab tab = FabricItemGroup.builder()
 			.icon(() -> new ItemStack(NUCLEO_AGUJA))
@@ -68,6 +95,17 @@ public class ModItems {
 				output.accept(BRAZO_AGUJA);
 				output.accept(GUIA_AGUJA);
 				output.accept(VIGIA_AGUJA_SPAWN_EGG);
+				output.accept(ECOIDE_SPAWN_EGG);
+				output.accept(MINERAL_RESONANTE);
+				output.accept(PIEDRA_FISURA);
+				output.accept(TIERRA_ECO);
+				output.accept(CRISTAL_AGUJA);
+				output.accept(BRAZERO_ECO);
+				output.accept(ROCA_VIGIA);
+				output.accept(ENGRANAJE_AGUJA);
+				output.accept(ESENCIA_RESONANTE);
+				output.accept(POLVO_DE_AGUJA);
+				output.accept(NUCLEO_VIGIA);
 				output.accept(FRAGMENTO_DESCONOCIDO);
 			})
 			.build();

@@ -7,8 +7,15 @@
     "ICI"
   ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "C": { "item": "minecraft:copper_ingot" }
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
   },
-  "result": { "id": "bajolaaguja:brazo_aguja", "count": 2 }
+  "result": {
+    "id": "bajolaaguja:brazo_aguja",
+    "count": 2
+  }
 }

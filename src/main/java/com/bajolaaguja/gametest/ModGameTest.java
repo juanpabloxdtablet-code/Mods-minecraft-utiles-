@@ -204,4 +204,5 @@ public class ModGameTest implements FabricGameTest {
 		ctx.assertTrue(contenido.getPages(true).size() >= 5, "El Diario debe tener al menos 5 páginas");
 		ctx.succeed();
 	}
+
 }

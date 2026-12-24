@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "FDF",
+    " F "
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:iron_nugget"
+    },
+    "D": {
+      "item": "bajolaaguja:fragmento_desconocido"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:polvo_de_aguja",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 448811,
+    "separation": 10,
+    "spacing": 42
+  },
+  "structures": [
+    {
+      "structure": "bajolaaguja:torre_escucha",
+      "weight": 3
+    },
+    {
+      "structure": "bajolaaguja:santuario_fisura",
+      "weight": 1
+    }
+  ]
+}
