@@ -82,6 +82,7 @@ public class ModNetworking {
 					player.displayClientMessage(Component.translatable("message.bajolaaguja.nucleo.sin_nodo"), true);
 					return;
 				}
+				Investigacion.otorgarRecetas(player, nucleo.getMascaraNodos());
 				ModAdvancements.nodoInvestigado(player, nodo);
 				FaseMundoData.evaluar(player.serverLevel(), nucleo.getDescubrimientos(), true,
 					Integer.bitCount(nucleo.getMascaraNodos()));

@@ -71,6 +71,10 @@ public final class EfectosHud {
 			String titulo = Component.translatable("fase.bajolaaguja." + FaseCliente.fase).getString();
 			int alpha = Math.min(255, avisoTicks * 3) << 24;
 			g.drawCenteredString(client.font, titulo, w / 2, 28, alpha | 0xE6C88A);
+			if (FaseCliente.fase == 4) {
+				String cierre = Component.translatable("message.bajolaaguja.sello.final").getString();
+				g.drawCenteredString(client.font, cierre, w / 2, 46, alpha | 0xD8D0F0);
+			}
 		}
 	}
 }

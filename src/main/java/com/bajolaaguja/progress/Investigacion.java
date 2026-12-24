@@ -46,11 +46,19 @@ public enum Investigacion {
 
 	/** Entrega al jugador las recetas ocultas correspondientes a este nodo. */
 	public void otorgarRecetas(ServerPlayer player) {
+		otorgarRecetas(player, bit());
+	}
+
+	/** Entrega al jugador todas las recetas de los nodos incluidos en la máscara. */
+	public static void otorgarRecetas(ServerPlayer player, int mascara) {
 		List<ResourceLocation> claves = new ArrayList<>();
-		for (String id : recetas) {
-			ResourceLocation clave = ResourceLocation.parse(id);
-			if (player.server.getRecipeManager().byKey(clave).isPresent()) {
-				claves.add(clave);
+		for (Investigacion nodo : values()) {
+			if (!estaDesbloqueado(mascara, nodo)) continue;
+			for (String id : nodo.recetas()) {
+				ResourceLocation clave = ResourceLocation.parse(id);
+				if (player.server.getRecipeManager().byKey(clave).isPresent() && !claves.contains(clave)) {
+					claves.add(clave);
+				}
 			}
 		}
 		if (!claves.isEmpty()) {

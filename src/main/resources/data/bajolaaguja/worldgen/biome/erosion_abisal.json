@@ -27,18 +27,11 @@
     [],
     [
       "bajolaaguja:mineral_resonante",
-      "bajolaaguja:cristales_fisura",
-      "minecraft:ore_coal_upper",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_upper",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_copper",
-      "minecraft:ore_redstone"
+      "bajolaaguja:cristales_fisura"
     ],
     [
       "bajolaaguja:cristales_superficie"
     ],
-    [],
     [],
     []
   ],

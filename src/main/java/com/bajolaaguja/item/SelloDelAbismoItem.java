@@ -41,6 +41,13 @@ public class SelloDelAbismoItem extends Item {
 			server.playSound(null, pos, ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 1.0f, 0.5f);
 			server.sendParticles(net.minecraft.core.particles.ParticleTypes.SONIC_BOOM,
 				pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0.0);
+			for (int i = 0; i < 4; i++) {
+				double ang = i * Math.PI / 2.0;
+				server.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+					pos.getX() + 0.5 + Math.cos(ang) * 2.0, pos.getY() + 1.4,
+					pos.getZ() + 0.5 + Math.sin(ang) * 2.0, 24, 0.4, 1.0, 0.4, 0.12);
+			}
+			server.playSound(null, pos, ModSounds.NUCLEO_PERFORAR, SoundSource.BLOCKS, 1.0f, 0.5f);
 			if (contexto.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) {
 				ModAdvancements.finalAlcanzado(sp);
 			}

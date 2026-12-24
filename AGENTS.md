@@ -9,9 +9,12 @@ Fantasía: el jugador despierta una máquina de investigación colosal con una a
 
 ## Estado actual (fase)
 - **Fase 1 (Proyecto base) — COMPLETADA** (compila y tiene contenido mínimo jugable).
-- **Fase 2 (Máquina básica) — MUY AVANZADA**: núcleo con estados/energía/progreso, GUI + red C2S, BER placeholder, cabeza de perforación, multibloque por etapas, sonidos propios, i18n, avances y 7 GameTests en servidor real. Falta: prueba manual en cliente, modelo/renderer propio, columna/brazos.
-- **Fase 3 (Investigación/progresión) — INICIADA solo como semilla**: el núcleo lleva un archivo de descubrimientos (contador + último hallazgo) visible en GUI y persistido en NBT.
-- Fases 4-6 NO iniciadas: mundo/criaturas/transformación, arte/sonido/jefes/final, pruebas/rendimiento completas.
+- **Fase 2 (Máquina básica) — COMPLETADA** (núcleo con estados/energía/progreso, GUI + red C2S, BER con modelo 3D propio, cabeza de perforación, multibloque por etapas, sonidos propios, i18n, avances y GameTests).
+- **Fase 3 (Investigación/progresión) — COMPLETA**: archivo de muestras (máscara de bits), árbol de investigación (5 nodos con recetas ocultas), GUI con pestañas (Estado/Mapa/Muestras/Árbol), avances por nodo y por muestra.
+- **Fase 4 (Mundo/criaturas/jefes) — COMPLETA**: 2 biomas propias (`fisura_resonante`, `erosion_abisal`), 2 estructuras (jigsaw: `torre_escucha`, `santuario_fisura`), 7 bloques nuevos + recursos, `EcoideEntity` con modelo propio, jefe `VigiaAgujaEntity` con 3 fases, ondas de resonancia y convocatoria de Ecoides.
+- **Fase 5 (arte/sonido/pulido) — EN PROGRESO**: modelo 3D propio del BER del núcleo (cobre/acer cónico, engranaje giratorio, brazos articulados, cristal de eco), efectos de pantalla por fase (cielo/niebla vía mixins), partículas propias, overlay narrativo, config `config/bajolaaguja.json` con reducción de efectos y comando `/bajolaaguja efectos`.
+- **Fase 6 (pruebas/rendimiento) — EN PROGRESO**: 16 GameTests (build + runGametest + runServer verificados), balance de energía/costes documentado en AGENTS.md.
+- **Final (Fase 5 final)**: el Sello del Abismo completa la máquina, requiere etapa 3 + vencer al Vigía, salta a fase 4 ("Bajo la Aguja") y concede el avance final `bajolaaguja:bajo_la_aguja`.
 
 ## Qué hay hecho
 - Proyecto Fabric 1.21.1 configurado y **compila** (`./gradlew build` exitoso).
@@ -92,6 +95,22 @@ Artefacto: `build/libs/bajolaaguja-0.1.0.jar`.
 3. Mejorar renderer con modelo propio (no bloques vanilla) y preparar GeckoLib/animaciones en Fase 5.
 4. Ampliar multibloque (columna de bloques de máquina + brazos) y energía real (generador/red).
 5. Pasar a Fase 3 (investigación/progresión) SOLO tras validar Fase 2 en juego.
+
+## Actualización (Fase 3 completa — árbol de investigación + Fase 4/5 + finale)
+- Árbol de investigación (`com.bajolaaguja.progress.Investigacion`): 5 nodos (`SONDEO`, `RESONANCIA`, `FUNDICION`, `VIGILIA`, `DESPERTAR`) con requisitos de muestras (1,1,2,2,3) y coste de energía (15,20,25,30,40). Desbloquean recetas ocultas entregadas al jugador (`player.awardRecipesByKey`) o directamente (`InvestigarPayload` / `DesbloquearNodoPayload`).
+- Nodos persistidos en `NucleoAgujaBlockEntity` (`MascaraNodos` en NBT, sincronizados por `ContainerData` índice 9); el sello (`SelloActivado`) también persiste.
+- Nuevos items: `aguja_de_eco` (pico de diamante personalizado, reparable con esencia), `sonda_resonante` (localiza la estructura más cercana de las dos, mensaje `message.bajolaaguja.sonda.*`), `llave_del_vigia` (usa el item para invocar el Vigía en tu posición) y `sello_del_abismo` (aplicar sobre el núcleo requiere etapa 3 + vencer al Vigía; salta a fase 4, efectos finales y avance `bajo_la_aguja`).
+- Bloque nuevo: `amplificador_eco` (duplica la recarga pasiva del núcleo cuando está a <=4 bloques); item `amplificador_eco`.
+- GUI del núcleo con pestañas: Estado / Mapa / Muestras / Árbol; la pestaña Árbol permite investigar nodos (botones desbloquear o bloqueados según muestras/energía).
+- Jefe `VigiaAgujaEntity`: 3 fases según vida (embestida / onda de resonancia que daña y empuja a los jugadores cercanos / invocación de 2-3 Ecoides), mensajes `message.bajolaaguja.vigia.*`, barra de jefe propia y registro de derrota (`vigia_caido`, avanza fase 3).
+- `FaseMundoData` (SavedData): fase global 0-4 (`despertar`, `escucha`, `fisura`, `vigilia`, `bajo_la_aguja`) con `FaseMundoPayload` S2C y efectos de cliente por fase (cielo/niebla vía `ClientLevelFaseMixin` y `FogRendererFaseMixin`).
+- Cliente: `Config` (`config/bajolaaguja.json`), comando `/bajolaaguja efectos` (reducir/estado/ayuda), `EfectosHud` (partículas de ambiente en fases >=2 y overlay narrativo con el cierre del sello en fase 4).
+- Renderer del BER del núcleo reescrito: modelo 3D propio (cobre/acer cónico, engranaje giratorio según el modo, brazos articulados por etapa, cristal de eco que late, aguja que desciende con el progreso, vibración en averiada), textura original `modelo_aguja.png`, partículas propias en cliente.
+- Corregido el worldgen de las biomas propias: se quitaron los features de ore de vanilla de `fisura_resonante`/`erosion_abisal` (causan "Feature order cycle" con los biomes de vanilla) y las estructuras ahora declaran explícitamente sus biomas (`["bajolaaguja:fisura_resonante","bajolaaguja:erosion_abisal"]). El tag `#bajolaaguja:tiene_*` dejó de faltar. Los features propios de las biomas (mineral_resonante, cristales_fisura, cristales_superficie) se mantienen.
+- Guiía ampliada a 10 páginas (nuevas `guia.bajolaaguja.pagina7..10`); nuevos avances `arbol_investigacion`, `llave_del_vigia`, `vigia_caido`, `bajolaaguja:bajo_la_aguja`.
+- GameTests nuevos: `arbolInvestigacionDesbloqueaRecetas`, `faseMundoPersiste`, `biomasYEstructurasRegistrados`, `ecoideYAmplificador`, `jefeFasesYDerrota`, `selloDelAbismoCierraLaHistoria`, `avancesPropiosExisten` ampliado.
+- Verificación: `./gradlew build --console=plain --no-configuration-cache` => **BUILD SUCCESSFUL**; `./gradlew runGametest --console=plain --no-configuration-cache` => **All 16 required tests passed :)**; `./gradlew runServer` => `Done (...)` sin errores de datos (solo `No data fixer registered for vigia_aguja`/`ecoide`, benignos).
+- Limitación: los biomas propias no generan los ores de vanilla (eliminados para evitar el ciclo de orden de features); falta una prueba visual manual del BER 3D en cliente (headless).
 
 ## Actualización (Fase 2i — reparación de la máquina averiada)
 - `NucleoAgujaBlockEntity.reparar()`: si el modo es AVERIADA, vuelve a APAGADA, resetea el progreso y da +40 de energía.

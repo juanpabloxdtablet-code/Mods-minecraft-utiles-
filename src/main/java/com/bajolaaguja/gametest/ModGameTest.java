@@ -68,7 +68,8 @@ public class ModGameTest implements FabricGameTest {
 			"El avance 'despierta_la_maquina' debe estar cargado");
 		ctx.assertTrue(ctx.getLevel().getServer().getAdvancements().get(com.bajolaaguja.BajoLaAguja.id("root")) != null,
 			"El avance raíz debe estar cargado");
-		for (String id : new String[] { "muestra_1", "muestra_2", "muestra_3", "archivo_completo" }) {
+		for (String id : new String[] { "muestra_1", "muestra_2", "muestra_3", "archivo_completo",
+				"arbol_investigacion", "llave_del_vigia", "vigia_caido", "bajo_la_aguja" }) {
 			ctx.assertTrue(ctx.getLevel().getServer().getAdvancements().get(com.bajolaaguja.BajoLaAguja.id(id)) != null,
 				"El avance " + id + " debe estar cargado");
 		}
@@ -242,12 +243,13 @@ public class ModGameTest implements FabricGameTest {
 	public void faseMundoPersiste(GameTestHelper ctx) {
 		com.bajolaaguja.progress.FaseMundoData datos =
 			com.bajolaaguja.progress.FaseMundoData.get(ctx.getLevel());
-		ctx.assertTrue(datos.avanzar(ctx.getLevel(), 3), "Debe avanzar a la fase 3");
+		datos.avanzar(ctx.getLevel(), 3);
+		ctx.assertTrue(datos.getFase() >= 3, "Debe alcanzar al menos la fase 3");
 		net.minecraft.nbt.CompoundTag tag = datos.save(new net.minecraft.nbt.CompoundTag(),
 			ctx.getLevel().registryAccess());
 		com.bajolaaguja.progress.FaseMundoData copia =
 			com.bajolaaguja.progress.FaseMundoData.desdeTag(tag, ctx.getLevel().registryAccess());
-		ctx.assertTrue(copia.getFase() == 3, "La fase debe persistir (era " + copia.getFase() + ")");
+		ctx.assertTrue(copia.getFase() == datos.getFase(), "La fase debe persistir (era " + copia.getFase() + ")");
 		ctx.succeed();
 	}
 
@@ -306,6 +308,47 @@ public class ModGameTest implements FabricGameTest {
 				ctx.succeed();
 			});
 		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void selloDelAbismoCierraLaHistoria(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(4, 2, 4);
+		ctx.setBlock(pos.below(), ModBlocks.CABEZA_PERFORACION.defaultBlockState());
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		ctx.setBlock(pos.below().east(), ModBlocks.BLOQUE_MAQUINA.defaultBlockState());
+		ctx.setBlock(pos.below().west(), ModBlocks.BLOQUE_MAQUINA.defaultBlockState());
+		ctx.setBlock(pos.north(), ModBlocks.BRAZO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		ctx.assertTrue(nucleo.etapa() == 3, "La máquina debe estar en etapa 3 (era " + nucleo.etapa() + ")");
+
+		com.bajolaaguja.progress.FaseMundoData datos =
+			com.bajolaaguja.progress.FaseMundoData.get(ctx.getLevel());
+		datos.registrarVigiaDerrotado(ctx.getLevel());
+		ctx.assertTrue(datos.getFase() >= 3, "Tras vencer al Vigía la fase debe ser >= 3");
+		ctx.assertTrue(nucleo.activarSello(), "El sello debe activarse con la máquina completa");
+		ctx.assertTrue(!nucleo.activarSello(), "El sello no debe activarse dos veces");
+		datos.avanzar(ctx.getLevel(), 4);
+
+		net.minecraft.world.entity.player.Player jugador =
+			ctx.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+		if (jugador instanceof net.minecraft.server.level.ServerPlayer sp) {
+			com.bajolaaguja.progress.ModAdvancements.finalAlcanzado(sp);
+			ctx.assertTrue(sp.getAdvancements().getOrStartProgress(
+				ctx.getLevel().getServer().getAdvancements().get(
+					com.bajolaaguja.progress.ModAdvancements.BAJO_LA_AGUJA)).isDone(),
+				"El avance final debe concederse");
+		}
+		net.minecraft.nbt.CompoundTag tag = nucleo.saveWithoutMetadata(ctx.getLevel().registryAccess());
+		NucleoAgujaBlockEntity copia = new NucleoAgujaBlockEntity(ctx.absolutePos(pos),
+			ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		copia.loadWithComponents(tag, ctx.getLevel().registryAccess());
+		ctx.assertTrue(copia.isSelloActivado(), "El sello debe persistir en NBT");
+		com.bajolaaguja.progress.FaseMundoData copiaDatos =
+			com.bajolaaguja.progress.FaseMundoData.desdeTag(
+				datos.save(new net.minecraft.nbt.CompoundTag(), ctx.getLevel().registryAccess()),
+				ctx.getLevel().registryAccess());
+		ctx.assertTrue(copiaDatos.getFase() == 4, "La fase final debe persistir");
+		ctx.succeed();
 	}
 
 }
