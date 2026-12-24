@@ -1,0 +1,24 @@
+{
+  "parent": "bajolaaguja:archivo_completo",
+  "display": {
+    "icon": {
+      "id": "bajolaaguja:aguja_de_eco",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.bajolaaguja.arbol.title"
+    },
+    "description": {
+      "translate": "advancement.bajolaaguja.arbol.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "manual": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

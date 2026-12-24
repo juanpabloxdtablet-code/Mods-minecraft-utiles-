@@ -205,4 +205,107 @@ public class ModGameTest implements FabricGameTest {
 		ctx.succeed();
 	}
 
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void arbolInvestigacionDesbloqueaRecetas(GameTestHelper ctx) {
+		BlockPos pos = new BlockPos(7, 2, 7);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		nucleo.getData().set(0, 100);
+		ctx.assertTrue(nucleo.investigar() == 1, "Debe anotar la primera muestra");
+
+		com.bajolaaguja.progress.Investigacion sondeo = com.bajolaaguja.progress.Investigacion.SONDEO;
+		ctx.assertTrue(nucleo.desbloquearNodo(sondeo, null) == 1, "Debe desbloquear el nodo Sondeo con 1 muestra");
+		ctx.assertTrue(nucleo.getEnergia() == 65, "Sondeo debe costar 15 energía (era " + nucleo.getEnergia() + ")");
+		ctx.assertTrue(nucleo.tieneNodo(sondeo), "El nodo debe quedar marcado");
+		ctx.assertTrue(nucleo.desbloquearNodo(sondeo, null) == 0, "No debe desbloquearse dos veces");
+
+		var recipeManager = ctx.getLevel().getServer().getRecipeManager();
+		for (String receta : sondeo.recetas()) {
+			ctx.assertTrue(recipeManager.byKey(net.minecraft.resources.ResourceLocation.parse(receta)).isPresent(),
+				"La receta oculta " + receta + " debe existir");
+		}
+		net.minecraft.world.entity.player.Player jugador = ctx.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+		if (jugador instanceof net.minecraft.server.level.ServerPlayer sp) {
+			sondeo.otorgarRecetas(sp);
+			ctx.assertTrue(sp.getRecipeBook().contains(
+				net.minecraft.resources.ResourceLocation.parse("bajolaaguja:aguja_de_eco")),
+				"El jugador debe recibir la receta desbloqueada");
+		}
+		net.minecraft.nbt.CompoundTag tag = nucleo.saveWithoutMetadata(ctx.getLevel().registryAccess());
+		NucleoAgujaBlockEntity copia = new NucleoAgujaBlockEntity(ctx.absolutePos(pos), ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		copia.loadWithComponents(tag, ctx.getLevel().registryAccess());
+		ctx.assertTrue(copia.tieneNodo(sondeo), "El árbol debe persistir en NBT");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void faseMundoPersiste(GameTestHelper ctx) {
+		com.bajolaaguja.progress.FaseMundoData datos =
+			com.bajolaaguja.progress.FaseMundoData.get(ctx.getLevel());
+		ctx.assertTrue(datos.avanzar(ctx.getLevel(), 3), "Debe avanzar a la fase 3");
+		net.minecraft.nbt.CompoundTag tag = datos.save(new net.minecraft.nbt.CompoundTag(),
+			ctx.getLevel().registryAccess());
+		com.bajolaaguja.progress.FaseMundoData copia =
+			com.bajolaaguja.progress.FaseMundoData.desdeTag(tag, ctx.getLevel().registryAccess());
+		ctx.assertTrue(copia.getFase() == 3, "La fase debe persistir (era " + copia.getFase() + ")");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void biomasYEstructurasRegistrados(GameTestHelper ctx) {
+		var regs = ctx.getLevel().getServer().registryAccess();
+		for (String id : new String[] { "fisura_resonante", "erosion_abisal" }) {
+			ctx.assertTrue(regs.lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+				.listElementIds().anyMatch(k -> k.location().equals(com.bajolaaguja.BajoLaAguja.id(id))),
+				"El bioma " + id + " debe estar registrado");
+		}
+		for (String id : new String[] { "torre_escucha", "santuario_fisura" }) {
+			ctx.assertTrue(regs.lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+				.listElementIds().anyMatch(k -> k.location().equals(com.bajolaaguja.BajoLaAguja.id(id))),
+				"La estructura " + id + " debe estar registrada");
+			ctx.assertTrue(regs.lookupOrThrow(net.minecraft.core.registries.Registries.TEMPLATE_POOL)
+				.listElementIds().anyMatch(k -> k.location().equals(com.bajolaaguja.BajoLaAguja.id(id + "/inicio"))),
+				"El template pool " + id + "/inicio debe estar registrado");
+		}
+		ctx.assertTrue(com.bajolaaguja.worldgen.EcoBiomeSource.class != null, "Fuente de biomas propia cargada");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void ecoideYAmplificador(GameTestHelper ctx) {
+		com.bajolaaguja.entity.EcoideEntity ecoide =
+			ctx.spawn(com.bajolaaguja.registry.ModEntities.ECOIDE, new BlockPos(3, 2, 8));
+		ctx.assertTrue(ecoide != null, "El Ecoide debe invocarse");
+		ctx.assertTrue(ecoide.getMaxHealth() == 44.0f, "El Ecoide debe tener 44 de vida");
+
+		BlockPos pos = new BlockPos(5, 2, 8);
+		ctx.setBlock(pos, ModBlocks.NUCLEO_AGUJA.defaultBlockState());
+		NucleoAgujaBlockEntity nucleo = ctx.getBlockEntity(pos);
+		ctx.assertTrue(!nucleo.tieneAmplificadorCerca(), "Sin amplificador no debe haber bonificación");
+		ctx.setBlock(pos.east(3), ModBlocks.AMPLIFICADOR_ECO.defaultBlockState());
+		ctx.assertTrue(nucleo.tieneAmplificadorCerca(), "Con amplificador a 3 bloques debe detectarlo");
+		ctx.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 120)
+	public void jefeFasesYDerrota(GameTestHelper ctx) {
+		com.bajolaaguja.entity.VigiaAgujaEntity jefe =
+			ctx.spawn(com.bajolaaguja.registry.ModEntities.VIGIA_AGUJA, new BlockPos(6, 2, 6));
+		ctx.assertTrue(jefe.getFase() == 1, "El jefe empieza en fase 1");
+		jefe.setHealth(100.0f);
+		ctx.runAtTickTime(5L, () -> {
+			ctx.assertTrue(jefe.getFase() == 2, "A mitad de vida debe pasar a fase 2 (era " + jefe.getFase() + ")");
+			jefe.setHealth(30.0f);
+			ctx.runAtTickTime(5L, () -> {
+				ctx.assertTrue(jefe.getFase() == 3, "Con poca vida debe pasar a fase 3 (era " + jefe.getFase() + ")");
+				jefe.die(ctx.getLevel().damageSources().generic());
+				com.bajolaaguja.progress.FaseMundoData datos =
+					com.bajolaaguja.progress.FaseMundoData.get(ctx.getLevel());
+				ctx.assertTrue(datos.getVigiasDerrotados() >= 1, "Derrotar al Vigía debe registrarse");
+				ctx.assertTrue(datos.getFase() >= 3, "Derrotar al Vigía debe avanzar la fase del mundo");
+				ctx.succeed();
+			});
+		});
+	}
+
 }

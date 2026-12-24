@@ -59,7 +59,11 @@ public class ModItems {
 			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina3")),
 			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina4")),
 			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina5")),
-			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina6"))
+			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina6")),
+			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina7")),
+			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina8")),
+			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina9")),
+			Filterable.passThrough(Component.translatable("guia.bajolaaguja.pagina10"))
 		);
 		return new WrittenBookContent(Filterable.passThrough("Bajo la Aguja"), "La Máquina", 0, paginas, true);
 	}
@@ -82,6 +86,18 @@ public class ModItems {
 		new BlockItem(ModBlocks.ROCA_VIGIA, new Item.Properties()));
 	public static final Item ENGRANAJE_AGUJA = register("engranaje_aguja",
 		new BlockItem(ModBlocks.ENGRANAJE_AGUJA, new Item.Properties()));
+	public static final Item AMPLIFICADOR_ECO = register("amplificador_eco",
+		new BlockItem(ModBlocks.AMPLIFICADOR_ECO, new Item.Properties()));
+
+	// Objetos desbloqueables mediante el árbol de investigación
+	public static final Item AGUJA_DE_ECO = register("aguja_de_eco",
+		new com.bajolaaguja.item.AgujaDeEcoItem(new Item.Properties().durability(780)));
+	public static final Item SONDA_RESONANTE = register("sonda_resonante",
+		new com.bajolaaguja.item.SondaResonanteItem(new Item.Properties().stacksTo(1).durability(32)));
+	public static final Item LLAVE_DEL_VIGIA = register("llave_del_vigia",
+		new com.bajolaaguja.item.LlaveDelVigiaItem(new Item.Properties().stacksTo(4)));
+	public static final Item SELLO_DEL_ABISMO = register("sello_del_abismo",
+		new com.bajolaaguja.item.SelloDelAbismoItem(new Item.Properties().stacksTo(1)));
 
 
 	public static void register() {
@@ -106,6 +122,11 @@ public class ModItems {
 				output.accept(ESENCIA_RESONANTE);
 				output.accept(POLVO_DE_AGUJA);
 				output.accept(NUCLEO_VIGIA);
+				output.accept(AMPLIFICADOR_ECO);
+				output.accept(AGUJA_DE_ECO);
+				output.accept(SONDA_RESONANTE);
+				output.accept(LLAVE_DEL_VIGIA);
+				output.accept(SELLO_DEL_ABISMO);
 				output.accept(FRAGMENTO_DESCONOCIDO);
 			})
 			.build();

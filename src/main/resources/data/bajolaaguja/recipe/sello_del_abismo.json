@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "NAN",
+    "EAE"
+  ],
+  "key": {
+    "E": {
+      "item": "bajolaaguja:esencia_resonante"
+    },
+    "C": {
+      "item": "bajolaaguja:cristal_aguja"
+    },
+    "N": {
+      "item": "bajolaaguja:nucleo_vigia"
+    },
+    "A": {
+      "item": "bajolaaguja:amplificador_eco"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:sello_del_abismo",
+    "count": 1
+  }
+}

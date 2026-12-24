@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "GEG",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "bajolaaguja:cristal_aguja"
+    },
+    "G": {
+      "item": "bajolaaguja:engranaje_aguja"
+    },
+    "E": {
+      "item": "bajolaaguja:esencia_resonante"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:sonda_resonante",
+    "count": 1
+  }
+}

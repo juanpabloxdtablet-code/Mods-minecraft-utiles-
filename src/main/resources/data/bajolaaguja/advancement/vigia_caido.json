@@ -1,0 +1,24 @@
+{
+  "parent": "bajolaaguja:llave_del_vigia",
+  "display": {
+    "icon": {
+      "id": "bajolaaguja:nucleo_vigia",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.bajolaaguja.vigia.title"
+    },
+    "description": {
+      "translate": "advancement.bajolaaguja.vigia.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "manual": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

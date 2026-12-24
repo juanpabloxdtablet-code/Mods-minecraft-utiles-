@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "BEB",
+    " M "
+  ],
+  "key": {
+    "C": {
+      "item": "bajolaaguja:cristal_aguja"
+    },
+    "B": {
+      "item": "bajolaaguja:brazero_eco"
+    },
+    "E": {
+      "item": "bajolaaguja:esencia_resonante"
+    },
+    "M": {
+      "item": "bajolaaguja:bloque_maquina"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:amplificador_eco",
+    "count": 1
+  }
+}

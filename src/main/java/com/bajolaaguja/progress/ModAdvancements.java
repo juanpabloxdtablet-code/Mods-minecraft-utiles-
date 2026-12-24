@@ -10,6 +10,9 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public final class ModAdvancements {
 	public static final ResourceLocation DESPIERTA_LA_MAQUINA = BajoLaAguja.id("despierta_la_maquina");
+	public static final ResourceLocation ARBOL_INVESTIGACION = BajoLaAguja.id("arbol_investigacion");
+	public static final ResourceLocation VIGIA_CAIDO = BajoLaAguja.id("vigia_caido");
+	public static final ResourceLocation BAJO_LA_AGUJA = BajoLaAguja.id("bajo_la_aguja");
 
 	private ModAdvancements() {
 	}
@@ -33,5 +36,22 @@ public final class ModAdvancements {
 		if (archivoCompleto) {
 			otorgar(player, BajoLaAguja.id("archivo_completo"), "manual");
 		}
+	}
+
+	public static void nodoInvestigado(ServerPlayer player, Investigacion nodo) {
+		if (nodo == Investigacion.SONDEO) {
+			otorgar(player, ARBOL_INVESTIGACION, "investigado");
+		}
+		if (nodo == Investigacion.VIGILIA) {
+			otorgar(player, BajoLaAguja.id("llave_del_vigia"), "investigado");
+		}
+	}
+
+	public static void vigiaDerrotado(ServerPlayer player) {
+		otorgar(player, VIGIA_CAIDO, "derrotado");
+	}
+
+	public static void finalAlcanzado(ServerPlayer player) {
+		otorgar(player, BAJO_LA_AGUJA, "sello");
 	}
 }

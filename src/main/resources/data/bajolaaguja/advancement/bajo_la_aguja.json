@@ -1,0 +1,24 @@
+{
+  "parent": "bajolaaguja:vigia_caido",
+  "display": {
+    "icon": {
+      "id": "bajolaaguja:sello_del_abismo",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.bajolaaguja.final.title"
+    },
+    "description": {
+      "translate": "advancement.bajolaaguja.final.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "manual": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

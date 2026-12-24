@@ -1,0 +1,24 @@
+{
+  "parent": "bajolaaguja:arbol_investigacion",
+  "display": {
+    "icon": {
+      "id": "bajolaaguja:llave_del_vigia",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.bajolaaguja.llave.title"
+    },
+    "description": {
+      "translate": "advancement.bajolaaguja.llave.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "manual": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

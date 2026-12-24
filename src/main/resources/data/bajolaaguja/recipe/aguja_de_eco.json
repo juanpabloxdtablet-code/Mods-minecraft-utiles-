@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "PPE",
+    " S "
+  ],
+  "key": {
+    "E": {
+      "item": "bajolaaguja:esencia_resonante"
+    },
+    "P": {
+      "item": "bajolaaguja:polvo_de_aguja"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:aguja_de_eco",
+    "count": 1
+  }
+}

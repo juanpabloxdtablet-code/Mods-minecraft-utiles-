@@ -1,6 +1,8 @@
 package com.bajolaaguja.block.entity;
 
 import com.bajolaaguja.menu.NucleoAgujaMenu;
+import com.bajolaaguja.progress.FaseMundoData;
+import com.bajolaaguja.progress.Investigacion;
 import com.bajolaaguja.registry.ModBlockEntities;
 import com.bajolaaguja.registry.ModSounds;
 import com.bajolaaguja.menu.NucleoAgujaMenu;
@@ -61,6 +63,9 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 	public static final int TOTAL_HALLAZGOS = 3;
 	private int mascaraHallazgos = 0;
 	private int ultimoHallazgo = 0;
+	/** Máscara de bits de nodos del árbol de investigación desbloqueados en este núcleo. */
+	private int mascaraNodos = 0;
+	private boolean selloActivado = false;
 	public static final int ENERGIA_MAX = 100;
 	public static final int COSTE_ESCUCHA = 1;
 	public static final int COSTE_PERFORACION = 2;
@@ -79,6 +84,10 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				case 6 -> etapa();
 				case 7 -> Integer.bitCount(mascaraHallazgos);
 				case 8 -> ultimoHallazgo;
+				case 9 -> mascaraNodos;
+				case 10 -> NucleoAgujaBlockEntity.this.level instanceof ServerLevel sl
+					? FaseMundoData.get(sl).getFase() : 0;
+				case 11 -> selloActivado ? 1 : 0;
 				default -> 0;
 			};
 		}
@@ -89,13 +98,15 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 				case 0 -> energia = value;
 				case 1 -> progresoPerforacion = value;
 				case 2 -> modo = Modo.values()[Math.max(0, Math.min(Modo.values().length - 1, value))];
+				case 9 -> mascaraNodos = value;
+				case 11 -> selloActivado = value != 0;
 				default -> { }
 			}
 		}
 
 		@Override
 		public int getCount() {
-			return 9;
+			return 12;
 		}
 	};
 
@@ -108,9 +119,11 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		if (level.isClientSide) return;
 		boolean dirty = false;
 
-		// Recarga pasiva lenta (simula "energía ambiental" por ahora; Fase 2+ tendrá generación real)
+		// Recarga pasiva de energía ambiental: mejora con la etapa del multibloque
+		// y se duplica si hay un Amplificador de Eco cerca.
 		if (be.energia < ENERGIA_MAX && level.getGameTime() % 20 == 0) {
-			be.energia = Math.min(ENERGIA_MAX, be.energia + Math.max(1, be.etapa()));
+			int recarga = Math.max(1, be.etapa()) * (be.tieneAmplificadorCerca() ? 2 : 1);
+			be.energia = Math.min(ENERGIA_MAX, be.energia + recarga);
 			dirty = true;
 		}
 
@@ -145,6 +158,9 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 							be.progresoPerforacion = 0;
 							be.modo = Modo.ESCUCHANDO;
 							be.anotarHallazgo();
+							FaseMundoData.get((ServerLevel) level).registrarPerforacion();
+							FaseMundoData.evaluar((ServerLevel) level, be.getDescubrimientos(), true,
+								Integer.bitCount(be.mascaraNodos));
 							level.playSound(null, pos, ModSounds.NUCLEO_ACTIVAR, SoundSource.BLOCKS, 0.8f, 1.2f);
 							// La perforación completa expulsa un Fragmento Desconocido (material para recargar/investigar)
 							net.minecraft.world.entity.item.ItemEntity hallazgo = new net.minecraft.world.entity.item.ItemEntity(
@@ -235,6 +251,51 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		return 2;
 	}
 
+	/** Un Amplificador de Eco a <=4 bloques duplica la recarga pasiva. */
+	public boolean tieneAmplificadorCerca() {
+		if (this.level == null) return false;
+		net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
+		for (int dx = -4; dx <= 4; dx++) {
+			for (int dy = -2; dy <= 2; dy++) {
+				for (int dz = -4; dz <= 4; dz++) {
+					if (this.level.getBlockState(
+						p.set(this.worldPosition.getX() + dx, this.worldPosition.getY() + dy,
+							this.worldPosition.getZ() + dz))
+						.is(com.bajolaaguja.registry.ModBlocks.AMPLIFICADOR_ECO)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Desbloquea un nodo de investigación si cumple muestras y energía. 0 = no se pudo, 1..N = ordinal+1. */
+	public int desbloquearNodo(Investigacion nodo, @Nullable ServerPlayer jugador) {
+		if (Investigacion.estaDesbloqueado(mascaraNodos, nodo)) return 0;
+		if (getDescubrimientos() < nodo.muestraRequerida()) return 0;
+		if (energia < nodo.costeEnergia()) return 0;
+		energia -= nodo.costeEnergia();
+		mascaraNodos |= nodo.bit();
+		setChanged();
+		if (jugador != null) {
+			nodo.otorgarRecetas(jugador);
+		}
+		return nodo.ordinal() + 1;
+	}
+
+	/** Activa el sello del abismo: desencadena el final de la historia. */
+	public boolean activarSello() {
+		if (selloActivado || etapa() < 3) return false;
+		selloActivado = true;
+		setChanged();
+		return true;
+	}
+
+	public boolean isSelloActivado() { return selloActivado; }
+	public int getMascaraNodos() { return mascaraNodos; }
+	public boolean tieneNodo(Investigacion nodo) { return Investigacion.estaDesbloqueado(mascaraNodos, nodo); }
+
 	/** Añade energía hasta el máximo. Devuelve cuánta se ha ganado realmente. */
 	public int recargar(int cantidad) {
 		int antes = this.energia;
@@ -310,6 +371,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		tag.putInt("Progreso", progresoPerforacion);
 		tag.putInt("MascaraHallazgos", mascaraHallazgos);
 		tag.putInt("UltimoHallazgo", ultimoHallazgo);
+		tag.putInt("MascaraNodos", mascaraNodos);
+		tag.putBoolean("SelloActivado", selloActivado);
 	}
 
 	@Override
@@ -324,6 +387,8 @@ public class NucleoAgujaBlockEntity extends BlockEntity implements MenuProvider 
 		this.progresoPerforacion = Math.max(0, tag.getInt("Progreso"));
 		this.mascaraHallazgos = tag.getInt("MascaraHallazgos") & ((1 << TOTAL_HALLAZGOS) - 1);
 		this.ultimoHallazgo = Math.max(0, tag.getInt("UltimoHallazgo"));
+		this.mascaraNodos = tag.getInt("MascaraNodos") & ((1 << Investigacion.TOTAL) - 1);
+		this.selloActivado = tag.getBoolean("SelloActivado");
 	}
 
 }

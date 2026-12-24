@@ -89,6 +89,14 @@ public class ModBlocks {
 			.sound(SoundType.METAL)
 			.requiresCorrectToolForDrops()));
 
+	public static final Block AMPLIFICADOR_ECO = register("amplificador_eco",
+		new Block(BlockBehaviour.Properties.of()
+			.mapColor(MapColor.DIAMOND)
+			.strength(3.5f, 10.0f)
+			.lightLevel(state -> 12)
+			.sound(SoundType.AMETHYST)
+			.requiresCorrectToolForDrops()));
+
 	private static Block register(String name, Block block) {
 		return Registry.register(BuiltInRegistries.BLOCK, BajoLaAguja.id(name), block);
 	}

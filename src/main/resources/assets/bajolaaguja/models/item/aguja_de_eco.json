@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "bajolaaguja:item/aguja_de_eco"
+  }
+}

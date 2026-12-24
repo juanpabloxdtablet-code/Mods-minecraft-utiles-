@@ -8,7 +8,9 @@ import com.bajolaaguja.registry.ModItems;
 import com.bajolaaguja.registry.ModMenuTypes;
 import com.bajolaaguja.registry.ModNetworking;
 import com.bajolaaguja.registry.ModSounds;
+import com.bajolaaguja.progress.FaseMundoData;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,6 +29,8 @@ public class BajoLaAguja implements ModInitializer {
 		ModNetworking.register();
 		ModSounds.register();
 		ModItems.register();
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+			FaseMundoData.alEntrar(handler.getPlayer()));
 		LOGGER.info("[Bajo la Aguja] Máquina despierta. La aguja espera.");
 	}
 

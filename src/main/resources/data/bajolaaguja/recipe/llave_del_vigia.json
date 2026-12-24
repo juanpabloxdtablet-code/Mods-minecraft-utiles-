@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "NVE",
+    " P "
+  ],
+  "key": {
+    "E": {
+      "item": "bajolaaguja:esencia_resonante"
+    },
+    "N": {
+      "item": "bajolaaguja:nucleo_vigia"
+    },
+    "V": {
+      "item": "bajolaaguja:cristal_aguja"
+    },
+    "P": {
+      "item": "bajolaaguja:polvo_de_aguja"
+    }
+  },
+  "result": {
+    "id": "bajolaaguja:llave_del_vigia",
+    "count": 1
+  }
+}
